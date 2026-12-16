@@ -757,12 +757,112 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     margin-top: 4px;
     display: block;
 }
-    
+
+/* PIN LOCK SCREEN */
+
+#pinOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: radial-gradient(circle at top, #181c3a 0%, #090b18 75%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#pinOverlay.unlocked {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.pin-card {
+    max-width: 380px;
+    width: 100%;
+    padding: 36px 28px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(198, 183, 255, 0.25);
+    border-radius: 24px;
+    backdrop-filter: blur(18px);
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.pin-badge {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 10px;
+}
+
+.pin-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--white);
+    margin-bottom: 8px;
+}
+
+.pin-hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.pin-input {
+    width: 100%;
+    padding: 14px;
+    font-size: 20px;
+    letter-spacing: 8px;
+    text-align: center;
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(198, 183, 255, 0.35);
+    border-radius: 14px;
+    outline: none;
+    margin-bottom: 14px;
+}
+
+.pin-input:focus {
+    border-color: var(--lavender);
+}
+
+.pin-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #9f8cff, #7aa8ff);
+    color: #090b18;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.pin-error {
+    color: #ff8fa3;
+    font-size: 12px;
+    margin-top: 12px;
+    min-height: 18px;
+}
 </style>
 </head>
 
 <body>
-
+<div id="pinOverlay">
+    <div class="pin-card">
+        <div class="pin-badge">Private Archive</div>
+        <h2>The MELDA Archive</h2>
+        <p class="pin-hint">Masukkan 6 digit tanggal spesial kita (DDMMYY)</p>
+        <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="off">
+        <button type="button" class="pin-btn" onclick="checkPin()">Buka Arsip</button>
+        <div class="pin-error" id="pinError"></div>
+    </div>
+</div>
 <canvas id="stars"></canvas>
 
 <!-- NAVIGATION -->
@@ -1411,6 +1511,31 @@ function updateLoveCounter() {
 setInterval(updateLoveCounter, 1000);
 updateLoveCounter();
 </script>
+<script>
+const SECRET_PIN = "131126";
 
+if (sessionStorage.getItem("melda_unlocked") === "true") {
+    document.getElementById("pinOverlay").classList.add("unlocked");
+}
+
+function checkPin() {
+    const input = document.getElementById("pinInput").value.trim();
+    const errorEl = document.getElementById("pinError");
+
+    if (input === SECRET_PIN) {
+        sessionStorage.setItem("melda_unlocked", "true");
+        document.getElementById("pinOverlay").classList.add("unlocked");
+        errorEl.textContent = "";
+    } else {
+        errorEl.textContent = "PIN belum tepat, coba ingat tanggal spesial kita ya ✨";
+    }
+}
+
+document.getElementById("pinInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        checkPin();
+    }
+});
+</script>
 </body>
 </html>
