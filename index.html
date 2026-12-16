@@ -1,13 +1,28 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>The MELDA Archive</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="description" content="Some memories deserve a place beyond time. A little archive of Mella and Afda.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
+
+:root {
+    --bg: #080b1c;
+    --bg2: #10142c;
+    --purple: #9b83e8;
+    --lavender: #c6b7ff;
+    --blue: #8bb9f5;
+    --white: #f5f3ff;
+    --muted: #aaa9c6;
+    --card: rgba(255,255,255,0.045);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -16,23 +31,36 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    background: #080d20;
-    color: white;
+    background: var(--bg);
+    color: var(--white);
     font-family: 'DM Sans', sans-serif;
     overflow-x: hidden;
 }
 
-.background {
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* BACKGROUND */
+
+body::before {
+    content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
     background:
-    radial-gradient(circle at 20% 20%, #263d75 0%, transparent 45%),
-    radial-gradient(circle at 80% 80%, #49276e 0%, transparent 45%),
-    linear-gradient(135deg, #080d20, #111832, #17102b);
+        radial-gradient(circle at 15% 20%, rgba(100,75,180,.19), transparent 35%),
+        radial-gradient(circle at 85% 65%, rgba(60,110,190,.15), transparent 35%),
+        linear-gradient(145deg, #080b1c, #11102b, #090d20);
 }
 
 #stars {
@@ -42,307 +70,1001 @@ body {
     z-index: -1;
 }
 
-.star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
-}
+/* NAVIGATION */
 
-@keyframes twinkle {
-    0%, 100% { opacity: .15; }
-    50% { opacity: 1; }
-}
-
-nav {
+.navbar {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(1100px, 92%);
+    padding: 15px 25px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50px;
+    background: rgba(10,13,34,.75);
+    backdrop-filter: blur(18px);
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 28px 8%;
-    border-bottom: 1px solid #ffffff15;
+    justify-content: space-between;
+    z-index: 1000;
 }
 
 .logo {
-    font-size: 11px;
-    letter-spacing: 4px;
-    color: #c9d4ff;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 600;
 }
 
-.date {
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #a8afd0;
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
 }
+
+.nav-links a {
+    font-size: 11px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--lavender);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* GENERAL */
+
+section {
+    padding: 110px 8%;
+}
+
+.section-label {
+    color: var(--lavender);
+    letter-spacing: 4px;
+    font-size: 10px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.section-description {
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading .section-description {
+    margin: auto;
+}
+
+/* HERO */
 
 .hero {
-    min-height: 88vh;
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
     text-align: center;
-    padding: 40px 20px;
+    padding: 120px 20px 70px;
 }
 
-.label {
-    color: #b7b6f7;
-    font-size: 10px;
+.hero-date {
+    color: var(--lavender);
     letter-spacing: 5px;
-    margin-bottom: 28px;
+    font-size: 11px;
+    margin-bottom: 30px;
 }
 
-h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 9vw, 92px);
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 10vw, 105px);
     font-weight: 400;
-    background: linear-gradient(120deg, #fff, #a9c9ff, #d6b8ff);
+    line-height: 1.1;
+    background: linear-gradient(110deg, #fff, #c6b7ff, #8bb9f5);
     -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
 }
 
-.subtitle {
-    margin-top: 20px;
-    color: #d0c9ef;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 25px;
+.hero-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(19px, 3vw, 27px);
     font-style: italic;
+    color: #c7c1e9;
+    margin-top: 20px;
 }
 
-.description {
-    max-width: 420px;
-    margin-top: 28px;
-    color: #a0a9c8;
-    font-size: 12px;
-    line-height: 2.1;
-    letter-spacing: .5px;
+.hero-text {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+    margin-top: 22px;
+    max-width: 430px;
 }
 
-.button {
+.hero-button {
     display: inline-block;
-    margin-top: 42px;
-    padding: 15px 35px;
-    border: 1px solid #aaa9ef;
+    margin-top: 40px;
+    padding: 15px 30px;
     border-radius: 40px;
-    color: white;
-    text-decoration: none;
-    font-size: 10px;
-    letter-spacing: 3px;
+    border: 1px solid rgba(198,183,255,.45);
+    color: var(--lavender);
+    font-size: 11px;
+    letter-spacing: 2px;
     transition: .4s;
 }
 
-.button:hover {
-    background: #aaa9ef;
-    color: #10152d;
-    box-shadow: 0 0 30px #9285ed66;
+.hero-button:hover {
+    background: rgba(155,131,232,.2);
+    transform: translateY(-4px);
 }
 
-.section {
-    padding: 100px 20px;
-    text-align: center;
-    border-top: 1px solid #ffffff12;
-}
-
-.section h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 48px;
-    font-weight: 400;
-    color: #d6d0ff;
-}
-
-.section p {
-    max-width: 500px;
-    margin: 20px auto 0;
-    color: #a0a9c8;
-    font-size: 13px;
-    line-height: 2;
-}
-
-footer {
-    padding: 35px 20px;
-    text-align: center;
-    color: #858eaf;
+.scroll-note {
+    position: absolute;
+    bottom: 30px;
+    color: var(--muted);
     font-size: 10px;
     letter-spacing: 3px;
 }
 
-@media(max-width: 600px) {
-    nav {
-        padding: 22px 6%;
+/* STORY */
+
+.story-container {
+    max-width: 750px;
+    margin: auto;
+    padding: 45px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 25px;
+    text-align: center;
+}
+
+.story-container p {
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+/* ABOUT MELLA */
+
+.about-container {
+    max-width: 1000px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 65px;
+}
+
+.mella-photo {
+    width: 340px;
+    max-width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: center 25%;
+    flex-shrink: 0;
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,.2);
+    box-shadow: 0 15px 45px rgba(164,130,255,.25);
+    transition: transform .4s ease;
+}
+
+.mella-photo:hover {
+    transform: translateY(-5px);
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-text p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 18px;
+}
+
+/* MEMORIES */
+
+.memories-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.memory-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 17px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.memory-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(198,183,255,.4);
+}
+
+.memory-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+}
+
+.memory-caption {
+    padding: 17px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+.memory-placeholder {
+    min-height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: linear-gradient(145deg, rgba(155,131,232,.12), rgba(139,185,245,.08));
+    color: var(--lavender);
+}
+
+.memory-placeholder span {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.memory-placeholder small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* ROUTINE */
+
+.routine-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 45px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 25px;
+    text-align: center;
+}
+
+.channel-names {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.channel {
+    padding: 13px 23px;
+    border: 1px solid rgba(198,183,255,.3);
+    border-radius: 30px;
+    color: var(--lavender);
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.routine-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* WISHLIST */
+
+.wishlist-card {
+    max-width: 700px;
+    margin: auto;
+    padding: 50px 30px;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(155,131,232,.12), rgba(139,185,245,.07));
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 25px;
+}
+
+.wishlist-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* LETTER */
+
+.letter-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 55px;
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 25px;
+}
+
+.letter-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 30px;
+    color: var(--lavender);
+}
+
+.letter-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2.1;
+    margin-bottom: 20px;
+}
+
+.signature {
+    color: var(--lavender);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 23px;
+    margin-top: 35px;
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(3,5,17,.95);
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 85vh;
+    border-radius: 15px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 35px;
+    color: white;
+    cursor: pointer;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 45px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 3px;
+    line-height: 2.5;
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: rgba(10,13,34,.97);
+        border: 1px solid rgba(255,255,255,.1);
+        border-radius: 20px;
+        flex-direction: column;
+        gap: 22px;
     }
 
-    .logo {
-        font-size: 9px;
-        letter-spacing: 2px;
+    .nav-links.active {
+        display: flex;
     }
 
-    .date {
-        font-size: 8px;
+    .menu-toggle {
+        display: block;
     }
 
-    .subtitle {
-        font-size: 21px;
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .mella-photo {
+        width: 280px;
+    }
+
+    .memories-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 85px 6%;
     }
 }
+
+@media(max-width: 480px) {
+
+    .memories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .memory-card img,
+    .memory-placeholder {
+        height: 320px;
+    }
+
+    .story-container,
+    .routine-card,
+    .letter-card {
+        padding: 30px 22px;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+}
+
 </style>
 </head>
 
 <body>
 
-<div class="background"></div>
-<div id="stars"></div>
+<canvas id="stars"></canvas>
 
-<nav>
-    <div class="logo">THE MELDA ARCHIVE</div>
-    <div class="date">EST. 13 · 11 · 2026</div>
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+
+    <a href="#home" class="logo">THE MELDA ARCHIVE</a>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">HOME</a>
+        <a href="#story">OUR STORY</a>
+        <a href="#memories">MEMORIES</a>
+        <a href="#about">ABOUT MELLA</a>
+        <a href="#wishlist">WISHLIST</a>
+        <a href="#letter">LETTER</a>
+    </div>
+
 </nav>
 
-<main>
 
-<section class="hero">
+<!-- HOME -->
 
-    <div class="label">A PERSONAL COLLECTION</div>
+<section class="hero" id="home">
 
-    <h1>My Favorite Human.</h1>
+    <div class="hero-date">EST. 13 · 11 · 2026</div>
 
-    <div class="subtitle">
+    <h1>My Favorite<br>Human.</h1>
+
+    <div class="hero-subtitle">
         A little place dedicated to you.
     </div>
 
-    <p class="description">
-        Somewhere between ordinary days and extraordinary feelings,
-        there is someone who makes everything a little more meaningful.
+    <p class="hero-text">
+        Some memories deserve a place beyond time.
+        This is our little corner of the universe,
+        a place where our story can live forever.
     </p>
 
-    <a href="#begin" class="button">
-        OPEN THE ARCHIVE ↓
+    <a href="#story" class="hero-button">
+        OPEN OUR ARCHIVE ↓
     </a>
 
-</section>
-
-<section class="section" id="begin">
-
-    <h2>Dear Melda,</h2>
-
-    <p>
-        This little archive holds things I never want to forget.
-        Stories, memories, and everything that reminds me of you.
-    </p>
+    <div class="scroll-note">SCROLL TO EXPLORE</div>
 
 </section>
 
-</main>
 
-<footer>
-    MADE WITH LOVE · 131126
-</footer>
+<!-- OUR STORY -->
 
-<script>
-const stars = document.getElementById('stars');
+<section id="story">
 
-for (let i = 0; i < 100; i++) {
+    <div class="section-heading reveal">
 
-    const star = document.createElement('div');
+        <div class="section-label">CHAPTER 01</div>
 
-    star.className = 'star';
+        <h2 class="section-title">The Beginning</h2>
 
-    star.style.left = Math.random() * 100 + '%';
-    star.style.top = Math.random() * 100 + '%';
+        <p class="section-description">
+            Every story has a beginning.
+            Ours is still being written, one little moment at a time.
+        </p>
 
-    star.style.animationDelay =
-        Math.random() * 3 + 's';
+    </div>
 
-    stars.appendChild(star);
-}
-</script>
-<style>
-.mella-section {
-    max-width: 1000px;
-    margin: 100px auto;
-    padding: 40px 25px;
-    display: flex;
-    align-items: center;
-    gap: 50px;
-    color: #f5f1ff;
-}
-
-.mella-photo {
-    width: 320px;
-    max-width: 100%;
-    border-radius: 22px;
-    box-shadow: 0 0 35px rgba(164, 130, 255, 0.25);
-    border: 1px solid rgba(255,255,255,0.2);
-}
-
-.mella-text {
-    flex: 1;
-}
-
-.mella-text small {
-    color: #b9a5ff;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-}
-
-.mella-text h2 {
-    font-size: 38px;
-    margin: 15px 0;
-    font-family: Georgia, serif;
-}
-
-.mella-text p {
-    color: #d0c9e8;
-    line-height: 1.9;
-    font-size: 16px;
-}
-
-@media (max-width: 700px) {
-    .mella-section {
-        flex-direction: column;
-        text-align: center;
-        margin: 60px auto;
-    }
-
-    .mella-photo {
-        width: 260px;
-    }
-}
-</style>
-
-<section class="mella-section">
-
-    <img
-        src="IMG-20261125-WA0002 (1).jpg"
-        alt="Mella Ayu Putri Rahmawati"
-        class="mella-photo"
-    >
-
-    <div class="mella-text">
-
-        <small>A LITTLE ABOUT YOU</small>
-
-        <h2>Mella Ayu Putri Rahmawati</h2>
+    <div class="story-container reveal">
 
         <p>
-            I don't think you realize how special you are.
-            I love how independent you can be, how you sometimes
-            become so clingy, and how you always have something
-            to tell me.
+            Maybe we don't have hundreds of chapters yet.
+            Maybe our story is still young.
         </p>
 
         <p>
-            Your little habits, your random stories, and even
-            the simplest things you do somehow make my days better.
-            Those little things are some of my favorite things about you.
+            But I believe that even the simplest moments
+            can become something worth remembering.
         </p>
 
         <p>
-            And honestly, I wouldn't want you to be any different.
+            And this archive is a little place
+            to keep those moments safe.
         </p>
 
     </div>
 
 </section>
+
+
+<!-- ABOUT MELLA -->
+
+<section id="about">
+
+    <div class="section-heading reveal">
+
+        <div class="section-label">CHAPTER 02</div>
+
+        <h2 class="section-title">A Little About Mella</h2>
+
+    </div>
+
+    <div class="about-container reveal">
+
+        <img
+            src="IMG-20261125-WA0002%20%281%29.webp"
+            alt="Mella Ayu Putri Rahmawati"
+            class="mella-photo"
+        >
+
+        <div class="about-text">
+
+            <div class="section-label">MY FAVORITE HUMAN</div>
+
+            <h2 class="section-title">
+                Mella Ayu<br>Putri Rahmawati.
+            </h2>
+
+            <p>
+                I don't think you realize how special you are.
+                I love how independent you can be,
+                how you sometimes become so clingy,
+                and how you always have something to tell me.
+            </p>
+
+            <p>
+                Your little habits, your random stories,
+                and even the simplest things you do
+                somehow make my days better.
+            </p>
+
+            <p>
+                And honestly, I wouldn't want you
+                to be any different.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- MEMORIES -->
+
+<section id="memories">
+
+    <div class="section-heading reveal">
+
+        <div class="section-label">CHAPTER 03</div>
+
+        <h2 class="section-title">Our Memories</h2>
+
+        <p class="section-description">
+            Little moments, captured in time.
+            Every photograph has a story waiting to be remembered.
+        </p>
+
+    </div>
+
+    <div class="memories-grid">
+
+        <!-- MEMORY 1 -->
+
+        <div class="memory-card reveal">
+
+            <img
+                src="IMG-20261125-WA0002%20%281%29.webp"
+                alt="Mella"
+                onclick="openLightbox(this.src)"
+            >
+
+            <div class="memory-caption">
+                A little piece of you.
+            </div>
+
+        </div>
+
+
+        <!-- FUTURE MEMORY 2 -->
+
+        <div class="memory-card reveal">
+
+            <div class="memory-placeholder">
+                <span>Our next memory</span>
+                <small>COMING SOON</small>
+            </div>
+
+            <div class="memory-caption">
+                Another page waiting to be written.
+            </div>
+
+        </div>
+
+
+        <!-- FUTURE MEMORY 3 -->
+
+        <div class="memory-card reveal">
+
+            <div class="memory-placeholder">
+                <span>To be continued</span>
+                <small>COMING SOON</small>
+            </div>
+
+            <div class="memory-caption">
+                More moments, more stories.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ROUTINE -->
+
+<section id="routine">
+
+    <div class="section-heading reveal">
+
+        <div class="section-label">CHAPTER 04</div>
+
+        <h2 class="section-title">Our Little Routine</h2>
+
+        <p class="section-description">
+            Sometimes the simplest routines become
+            the moments we look forward to.
+        </p>
+
+    </div>
+
+    <div class="routine-card reveal">
+
+        <div class="channel-names">
+
+            <div class="channel">DHOT DESIGN</div>
+
+            <div class="channel">TEKOTOK</div>
+
+        </div>
+
+        <p>
+            Different videos, different laughs,
+            but somehow the same favorite moment.
+        </p>
+
+        <br>
+
+        <p>
+            Eating together while watching our own
+            favorite YouTube channels.
+            Nothing extraordinary, but somehow special.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- WISHLIST -->
+
+<section id="wishlist">
+
+    <div class="section-heading reveal">
+
+        <div class="section-label">CHAPTER 05</div>
+
+        <h2 class="section-title">Places We Haven't Been To (Yet)</h2>
+
+    </div>
+
+    <div class="wishlist-card reveal">
+
+        <h2 class="section-title">
+            Our next adventure.
+        </h2>
+
+        <p>
+            There are still places we haven't visited,
+            experiences we haven't shared,
+            and little adventures waiting for us.
+        </p>
+
+        <br>
+
+        <p>
+            Let's keep adding them to our wishlist.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- LOVE LETTER -->
+
+<section id="letter">
+
+    <div class="section-heading reveal">
+
+        <div class="section-label">CHAPTER 06</div>
+
+        <h2 class="section-title">A Letter for You</h2>
+
+    </div>
+
+    <div class="letter-card reveal">
+
+        <h3>Dear Mella,</h3>
+
+        <p>
+            I may not always know how to put everything
+            into words, but I hope you know that
+            having you in my life means a lot to me.
+        </p>
+
+        <p>
+            I love the little things about you.
+            Your stories, your laughter,
+            your independence, and even your clingy side.
+        </p>
+
+        <p>
+            I don't know exactly what every next chapter
+            will look like, but I hope we get to fill it
+            with more memories, more laughter,
+            and more ordinary days together.
+        </p>
+
+        <p>
+            This is only the beginning of our story.
+            There are still so many pages waiting to be written.
+        </p>
+
+        <div class="signature">
+            With love,<br>
+            Afda.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>THE MELDA ARCHIVE</p>
+
+    <p>MADE WITH LOVE · 131126</p>
+
+    <p>© MELLA & AFDA</p>
+
+</footer>
+
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox">
+
+    <span class="lightbox-close" onclick="closeLightbox()">
+        &times;
+    </span>
+
+    <img id="lightboxImage" src="" alt="Memory">
+
+</div>
+
+
+<script>
+
+/* MOBILE MENU */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("active");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+    });
+});
+
+
+/* REVEAL ANIMATION */
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+/* LIGHTBOX */
+
+function openLightbox(src) {
+
+    document.getElementById("lightboxImage").src = src;
+
+    document.getElementById("lightbox").classList.add("active");
+
+}
+
+function closeLightbox() {
+
+    document.getElementById("lightbox").classList.remove("active");
+
+}
+
+document.getElementById("lightbox").addEventListener("click", function(event) {
+
+    if (event.target === this) {
+        closeLightbox();
+    }
+
+});
+
+
+/* STARS BACKGROUND */
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = [];
+
+    for (let i = 0; i < 100; i++) {
+
+        stars.push({
+
+            x: Math.random() * canvas.width,
+
+            y: Math.random() * canvas.height,
+
+            radius: Math.random() * 1.5,
+
+            opacity: Math.random(),
+
+            speed: Math.random() * 0.008 + 0.002
+
+        });
+
+    }
+
+}
+
+function drawStars() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => {
+
+        star.opacity += star.speed;
+
+        if (star.opacity > 1 || star.opacity < 0.1) {
+            star.speed *= -1;
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+
+        ctx.fillStyle = `rgba(210,200,255,${star.opacity})`;
+
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(drawStars);
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+drawStars();
+
+</script>
+
 </body>
 </html>
