@@ -560,6 +560,46 @@ footer p {
 
 }
 
+<!-- AMBIENT MUSIC PLAYER -->
+
+<audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+<div class="music-player" id="musicPlayer" onclick="toggleMusic()">
+    <button class="music-btn" id="musicIcon" type="button">▶</button>
+    <div class="music-info">
+        <span class="music-title">Sampai Jadi Debu</span>
+        <span class="music-artist" id="musicStatus">Banda Neira · Tap to play</span>
+    </div>
+</div>
+
+<script>
+const bgMusic = document.getElementById("bgMusic");
+const musicIcon = document.getElementById("musicIcon");
+const musicStatus = document.getElementById("musicStatus");
+let isPlaying = false;
+
+function toggleMusic() {
+    if (isPlaying) {
+        bgMusic.pause();
+        musicIcon.textContent = "▶";
+        musicStatus.textContent = "Banda Neira · Paused";
+        isPlaying = false;
+    } else {
+        bgMusic.play().then(() => {
+            musicIcon.textContent = "❚❚";
+            musicStatus.textContent = "Banda Neira · Playing";
+            isPlaying = true;
+        }).catch(() => {});
+    }
+}
+
+document.querySelector(".hero-button")?.addEventListener("click", () => {
+    if (!isPlaying) {
+        toggleMusic();
+    }
+});
+</script>
+    
 </style>
 </head>
 
@@ -1096,5 +1136,45 @@ drawStars();
 
 </script>
 
+<!-- AMBIENT MUSIC PLAYER -->
+
+<audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+
+<div class="music-player" id="musicPlayer" onclick="toggleMusic()">
+    <button class="music-btn" id="musicIcon" type="button">▶</button>
+    <div class="music-info">
+        <span class="music-title">Sampai Jadi Debu</span>
+        <span class="music-artist" id="musicStatus">Banda Neira · Tap to play</span>
+    </div>
+</div>
+
+<script>
+const bgMusic = document.getElementById("bgMusic");
+const musicIcon = document.getElementById("musicIcon");
+const musicStatus = document.getElementById("musicStatus");
+let isPlaying = false;
+
+function toggleMusic() {
+    if (isPlaying) {
+        bgMusic.pause();
+        musicIcon.textContent = "▶";
+        musicStatus.textContent = "Banda Neira · Paused";
+        isPlaying = false;
+    } else {
+        bgMusic.play().then(() => {
+            musicIcon.textContent = "❚❚";
+            musicStatus.textContent = "Banda Neira · Playing";
+            isPlaying = true;
+        }).catch(() => {});
+    }
+}
+
+document.querySelector(".hero-button")?.addEventListener("click", () => {
+    if (!isPlaying) {
+        toggleMusic();
+    }
+});
+
+</script>
 </body>
 </html>
