@@ -708,6 +708,55 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     margin-top: 4px;
     display: block;
 }
+
+/* LOVE COUNTER */
+
+.love-counter-box {
+    max-width: 650px;
+    margin: 40px auto 0;
+    padding: 30px 25px;
+    background: var(--card);
+    border: 1px solid rgba(198, 183, 255, 0.25);
+    border-radius: 22px;
+    text-align: center;
+}
+
+.counter-label {
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.counter-item {
+    padding: 14px 8px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+}
+
+.counter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    color: var(--white);
+    display: block;
+}
+
+.counter-unit {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+}
     
 </style>
 </head>
@@ -818,7 +867,28 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
             </div>
         </div>
     </div>
-    
+
+    <div class="love-counter-box reveal">
+        <div class="counter-label">COUNTING EVERY SECOND SINCE 13 · 11 · 2026</div>
+        <div class="counter-grid">
+            <div class="counter-item">
+                <span class="counter-number" id="cDays">0</span>
+                <span class="counter-unit">Hari</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="cHours">0</span>
+                <span class="counter-unit">Jam</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="cMinutes">0</span>
+                <span class="counter-unit">Menit</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="cSeconds">0</span>
+                <span class="counter-unit">Detik</span>
+            </div>
+        </div>
+    </div>
 <!-- ABOUT MELLA -->
 
 <section id="about">
@@ -1326,6 +1396,28 @@ function updateLoveCounter() {
 setInterval(updateLoveCounter, 1000);
 updateLoveCounter();
 </script>
-    
+
+<script>
+const startDate = new Date("2026-11-13T00:00:00").getTime();
+
+function updateLoveCounter() {
+    const now = new Date().getTime();
+    const diff = Math.max(0, now - startDate);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("cDays").textContent = days;
+    document.getElementById("cHours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("cMinutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("cSeconds").textContent = String(seconds).padStart(2, "0");
+}
+
+setInterval(updateLoveCounter, 1000);
+updateLoveCounter();
+</script>
+
 </body>
 </html>
