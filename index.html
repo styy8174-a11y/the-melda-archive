@@ -849,6 +849,78 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     margin-top: 12px;
     min-height: 18px;
 }
+
+/* 3D VIDEO CAROUSEL */
+
+.video-stage-wrapper {
+    margin-top: 65px;
+    text-align: center;
+    overflow: hidden;
+    padding: 20px 0 40px;
+}
+
+.video-stage-label {
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.video-stage-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--white);
+    margin-bottom: 36px;
+}
+
+.carousel-3d-scene {
+    width: 190px;
+    height: 310px;
+    margin: 0 auto;
+    perspective: 1100px;
+}
+
+.carousel-3d-ring {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: spinVideoRing 24s linear infinite;
+}
+
+.carousel-3d-ring:hover {
+    animation-play-state: paused;
+}
+
+.carousel-3d-item {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid rgba(198, 183, 255, 0.35);
+    background: #0d1024;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.carousel-3d-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.carousel-3d-item:nth-child(1) { transform: rotateY(0deg) translateZ(230px); }
+.carousel-3d-item:nth-child(2) { transform: rotateY(72deg) translateZ(230px); }
+.carousel-3d-item:nth-child(3) { transform: rotateY(144deg) translateZ(230px); }
+.carousel-3d-item:nth-child(4) { transform: rotateY(216deg) translateZ(230px); }
+.carousel-3d-item:nth-child(5) { transform: rotateY(288deg) translateZ(230px); }
+
+@keyframes spinVideoRing {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(-360deg); }
+}
+
 </style>
 </head>
 
@@ -1058,7 +1130,20 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
             </div>
 
         </div>
-
+    <div class="video-stage-wrapper reveal">
+        <div class="video-stage-label">MOTION ARCHIVE</div>
+        <h3 class="video-stage-title">Moments in Motion</h3>
+        <div class="carousel-3d-scene">
+            <div class="carousel-3d-ring">
+                <div class="carousel-3d-item"><video src="video4.mp4" autoplay loop muted playsinline></video></div>
+                <div class="carousel-3d-item"><video src="video5.mp4" autoplay loop muted playsinline></video></div>
+                <div class="carousel-3d-item"><video src="video6.mp4" autoplay loop muted playsinline></video></div>
+                <div class="carousel-3d-item"><video src="video7.mp4" autoplay loop muted playsinline></video></div>
+                <div class="carousel-3d-item"><video src="video8.mp4" autoplay loop muted playsinline></video></div>
+            </div>
+        </div>
+    </div>
+         
 </section>
 
 
