@@ -897,10 +897,11 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     position: absolute;
     inset: 0;
     border-radius: 18px;
-    overflow: hidden;
     border: 1px solid rgba(198, 183, 255, 0.35);
     background: #0d1024;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .carousel-3d-item video {
@@ -908,6 +909,8 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     height: 100%;
     object-fit: cover;
     display: block;
+    border-radius: 17px;
+    transform: translateZ(1px);
 }
 
 .carousel-3d-item:nth-child(1) { transform: rotateY(0deg) translateZ(230px); }
