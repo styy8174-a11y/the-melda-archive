@@ -660,6 +660,55 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     letter-spacing: 1px;
     opacity: 0.85;
 }
+/* LOVE COUNTER */
+
+.love-counter-box {
+    max-width: 650px;
+    margin: 40px auto 0;
+    padding: 30px 25px;
+    background: var(--card);
+    border: 1px solid rgba(198, 183, 255, 0.25);
+    border-radius: 22px;
+    text-align: center;
+}
+
+.counter-label {
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.counter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.counter-item {
+    padding: 14px 8px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+}
+
+.counter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 4vw, 34px);
+    color: var(--white);
+    display: block;
+}
+
+.counter-unit {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    display: block;
+}
+    
 </style>
 </head>
 
