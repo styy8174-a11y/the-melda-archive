@@ -1036,7 +1036,12 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
 
     </div>
 
-    <div class="memories-grid">
+   <div id="autoMemoriesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 980px; margin: 30px auto 0;"></div>
+    <div style="text-align: center; margin-top: 28px;">
+        <button type="button" id="toggleMemoriesBtn" onclick="toggleAllMemories()" style="padding: 12px 26px; border-radius: 999px; border: 1px solid rgba(198,183,255,0.4); background: rgba(255,255,255,0.05); color: var(--white); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;">
+            Lihat Semua 53 Foto ↓
+        </button>
+    </div>
 
         <!-- MEMORY 1 -->
 
@@ -1057,35 +1062,11 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
 
         <!-- FUTURE MEMORY 2 -->
 
-        <div class="memory-card reveal">
-
-            <div class="memory-placeholder">
-                <span>Our next memory</span>
-                <small>COMING SOON</small>
-            </div>
-
-            <div class="memory-caption">
-                Another page waiting to be written.
-            </div>
-
-        </div>
-
-
-        <!-- FUTURE MEMORY 3 -->
-
-        <div class="memory-card reveal">
-
-            <div class="memory-placeholder">
-                <span>To be continued</span>
-                <small>COMING SOON</small>
-            </div>
-
-            <div class="memory-caption">
-                More moments, more stories.
-            </div>
-
-        </div>
-
+        <div id="autoMemoriesGrid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 980px; margin: 30px auto 0;"></div>
+    <div style="text-align: center; margin-top: 28px;">
+        <button type="button" id="toggleMemoriesBtn" onclick="toggleAllMemories()" style="padding: 12px 26px; border-radius: 999px; border: 1px solid rgba(198,183,255,0.4); background: rgba(255,255,255,0.05); color: var(--white); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;">
+            Lihat Semua 53 Foto ↓
+        </button>
     </div>
 
 </section>
@@ -1536,6 +1517,41 @@ document.getElementById("pinInput").addEventListener("keypress", function(e) {
         checkPin();
     }
 });
+</script>
+
+<script>
+const TOTAL_PHOTOS = 53;
+let showAllPhotos = false;
+
+function renderMemories() {
+    const grid = document.getElementById("autoMemoriesGrid");
+    if (!grid) return;
+
+    const limit = showAllPhotos ? TOTAL_PHOTOS : 6;
+    let html = "";
+
+    for (let i = 1; i <= limit; i++) {
+        html += `
+        <div class="memory-card" onclick="openLightbox('foto${i}.jpg')" style="position: relative; border-radius: 18px; overflow: hidden; border: 1px solid rgba(198,183,255,0.2); background: rgba(255,255,255,0.03); aspect-ratio: 4/5; cursor: pointer;">
+            <img src="foto${i}.jpg" alt="Memory #${i}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease;">
+            <div style="position: absolute; bottom: 0; inset-x: 0; padding: 10px 12px; background: linear-gradient(to top, rgba(9,11,24,0.85), transparent); font-size: 11px; letter-spacing: 1.5px; color: rgba(255,255,255,0.85);">
+                MEMORY #${String(i).padStart(2, "0")}
+            </div>
+        </div>`;
+    }
+
+    grid.innerHTML = html;
+}
+
+function toggleAllMemories() {
+    showAllPhotos = !showAllPhotos;
+    renderMemories();
+    document.getElementById("toggleMemoriesBtn").textContent = showAllPhotos
+        ? "Sembunyikan Sebagian ↑"
+        : "Lihat Semua 53 Foto ↓";
+}
+
+renderMemories();
 </script>
 </body>
 </html>
