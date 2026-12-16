@@ -797,7 +797,28 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
 
 </section>
 
-
+<div class="love-counter-box reveal">
+        <div class="counter-label">COUNTING EVERY SECOND SINCE 13 · 11 · 2026</div>
+        <div class="counter-grid">
+            <div class="counter-item">
+                <span class="counter-number" id="cDays">0</span>
+                <span class="counter-unit">Hari</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="cHours">0</span>
+                <span class="counter-unit">Jam</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="cMinutes">0</span>
+                <span class="counter-unit">Menit</span>
+            </div>
+            <div class="counter-item">
+                <span class="counter-number" id="cSeconds">0</span>
+                <span class="counter-unit">Detik</span>
+            </div>
+        </div>
+    </div>
+    
 <!-- ABOUT MELLA -->
 
 <section id="about">
@@ -1284,5 +1305,27 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     }
 });
 </script>
+<script>
+const startDate = new Date("2026-11-13T00:00:00").getTime();
+
+function updateLoveCounter() {
+    const now = new Date().getTime();
+    const diff = Math.max(0, now - startDate);
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("cDays").textContent = days;
+    document.getElementById("cHours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("cMinutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("cSeconds").textContent = String(seconds).padStart(2, "0");
+}
+
+setInterval(updateLoveCounter, 1000);
+updateLoveCounter();
+</script>
+    
 </body>
 </html>
