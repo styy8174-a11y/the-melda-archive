@@ -256,6 +256,93 @@ for (let i = 0; i < 100; i++) {
     stars.appendChild(star);
 }
 </script>
+<style>
+.mella-section {
+    max-width: 1000px;
+    margin: 100px auto;
+    padding: 40px 25px;
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    color: #f5f1ff;
+}
 
+.mella-photo {
+    width: 320px;
+    max-width: 100%;
+    border-radius: 22px;
+    box-shadow: 0 0 35px rgba(164, 130, 255, 0.25);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.mella-text {
+    flex: 1;
+}
+
+.mella-text small {
+    color: #b9a5ff;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.mella-text h2 {
+    font-size: 38px;
+    margin: 15px 0;
+    font-family: Georgia, serif;
+}
+
+.mella-text p {
+    color: #d0c9e8;
+    line-height: 1.9;
+    font-size: 16px;
+}
+
+@media (max-width: 700px) {
+    .mella-section {
+        flex-direction: column;
+        text-align: center;
+        margin: 60px auto;
+    }
+
+    .mella-photo {
+        width: 260px;
+    }
+}
+</style>
+
+<section class="mella-section">
+
+    <img
+        src="IMG-20261125-WA0002 (1).jpg"
+        alt="Mella Ayu Putri Rahmawati"
+        class="mella-photo"
+    >
+
+    <div class="mella-text">
+
+        <small>A LITTLE ABOUT YOU</small>
+
+        <h2>Mella Ayu Putri Rahmawati</h2>
+
+        <p>
+            I don't think you realize how special you are.
+            I love how independent you can be, how you sometimes
+            become so clingy, and how you always have something
+            to tell me.
+        </p>
+
+        <p>
+            Your little habits, your random stories, and even
+            the simplest things you do somehow make my days better.
+            Those little things are some of my favorite things about you.
+        </p>
+
+        <p>
+            And honestly, I wouldn't want you to be any different.
+        </p>
+
+    </div>
+
+</section>
 </body>
 </html>
