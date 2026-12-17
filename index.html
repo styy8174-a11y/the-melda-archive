@@ -1503,6 +1503,122 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
 .stars-layer {
     z-index: 0;
 }
+/* QUOTE, TYPEWRITER, PELUK VIRTUAL & VISIT COUNTER */
+.extra-section {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin: 44px auto;
+    padding: 30px 22px;
+    text-align: center;
+    background: rgba(20, 23, 46, 0.72);
+    border: 1px solid rgba(198, 183, 255, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 0 32px rgba(198, 183, 255, 0.14);
+    backdrop-filter: blur(10px);
+    box-sizing: border-box;
+    position: relative;
+    z-index: 2;
+}
+
+.extra-label {
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.rotating-quote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--white);
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s ease;
+    line-height: 1.5;
+}
+
+.typewriter-text {
+    font-size: 14px;
+    color: var(--lavender);
+    min-height: 24px;
+    margin-top: 12px;
+    letter-spacing: 0.4px;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 14px;
+    background: var(--lavender);
+    margin-left: 3px;
+    vertical-align: middle;
+    animation: blinkCursor 0.8s infinite;
+}
+
+@keyframes blinkCursor {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.hug-btn {
+    padding: 13px 26px;
+    border-radius: 999px;
+    border: 1px solid rgba(198, 183, 255, 0.55);
+    background: rgba(198, 183, 255, 0.15);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 0 24px rgba(198, 183, 255, 0.25);
+    transition: all 0.25s ease;
+}
+
+.hug-btn:hover {
+    background: rgba(198, 183, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.hug-bar-wrap {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    margin: 18px 0 10px;
+    overflow: hidden;
+    display: none;
+}
+
+.hug-bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #9b87f5, #c6b7ff, #ffffff);
+    transition: width 0.12s linear;
+}
+
+.hug-status {
+    font-size: 13px;
+    color: var(--lavender);
+    min-height: 20px;
+}
+
+.visit-counter {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+    margin: 20px auto 90px;
+    letter-spacing: 0.6px;
+    position: relative;
+    z-index: 2;
+}
+
+.visit-counter span {
+    color: var(--lavender);
+    font-weight: 600;
+}
 </style>
 </head>
 
@@ -2558,5 +2674,96 @@ for (let i = 0; i < 90; i++) {
     starsLayer.appendChild(s);
 }
 </script>
+<!-- 1 & 2. QUOTE GANTI-GANTI + TYPEWRITER -->
+<section class="extra-section">
+    <div class="extra-label">LITTLE NOTES</div>
+    <div class="rotating-quote" id="rotatingQuote">"Sederhana, tapi selalu jadi hal yang paling ditunggu."</div>
+    <div class="typewriter-text"><span id="typewriterText"></span><span class="typewriter-cursor"></span></div>
+</section>
+
+<!-- 3. TOMBOL PELUK VIRTUAL -->
+<section class="extra-section">
+    <div class="extra-label">VIRTUAL HUG</div>
+    <button class="hug-btn" id="hugBtn" onclick="sendVirtualHug()">Kirim Peluk Virtual</button>
+    <div class="hug-bar-wrap" id="hugBarWrap">
+        <div class="hug-bar-fill" id="hugBarFill"></div>
+    </div>
+    <div class="hug-status" id="hugStatus"></div>
+</section>
+
+<!-- 4. PENGHITUNG BERAPA KALI WEBSITE DIBUKA -->
+<div class="visit-counter">
+    Arsip ini sudah dibuka sebanyak <span id="visitCount">1</span> kali di perangkat ini.
+</div>
+
+<script>
+// 1. Quote Ganti-Ganti Otomatis
+const quotes = [
+    '"Sederhana, tapi selalu jadi hal yang paling ditunggu."',
+    '"Yang patah tumbuh, yang hilang berganti... tapi kamu tetap yang terbaik."',
+    '"Makan bareng + DHOT DESIGN & TEKOTOK = paket lengkap."',
+    '"Nggak pinter ngerangkai kata, jadi bikin website ini aja."',
+    '"Sejak 13 November 2026, hari biasa jadi nggak biasa."'
+];
+let qIdx = 0;
+setInterval(() => {
+    const qEl = document.getElementById('rotatingQuote');
+    qEl.style.opacity = 0;
+    setTimeout(() => {
+        qIdx = (qIdx + 1) % quotes.length;
+        qEl.textContent = quotes[qIdx];
+        qEl.style.opacity = 1;
+    }, 400);
+}, 4000);
+
+// 2. Efek Typewriter
+const twPhrase = "Terima kasih sudah mampir lagi ke arsip kecil ini, Mella.";
+let twIdx = 0;
+function runTypewriter() {
+    const target = document.getElementById('typewriterText');
+    if (twIdx < twPhrase.length) {
+        target.textContent += twPhrase.charAt(twIdx);
+        twIdx++;
+        setTimeout(runTypewriter, 55);
+    }
+}
+runTypewriter();
+
+// 3. Tombol Peluk Virtual
+let hugRunning = false;
+function sendVirtualHug() {
+    if (hugRunning) return;
+    hugRunning = true;
+
+    const wrap = document.getElementById('hugBarWrap');
+    const fill = document.getElementById('hugBarFill');
+    const status = document.getElementById('hugStatus');
+
+    wrap.style.display = 'block';
+    fill.style.width = '0%';
+    status.textContent = 'Mengirim peluk... 0%';
+
+    let pct = 0;
+    const timer = setInterval(() => {
+        pct += 4;
+        if (pct > 100) pct = 100;
+        fill.style.width = pct + '%';
+        if (pct < 100) {
+            status.textContent = 'Mengirim peluk... ' + pct + '%';
+        } else {
+            clearInterval(timer);
+            status.textContent = 'Peluk virtual terkirim! Jangan lupa senyum ya.';
+            hugRunning = false;
+        }
+    }, 80);
+}
+
+// 4. Visit Counter (Local Storage)
+let visits = parseInt(localStorage.getItem('melda_archive_visits') || '0', 10);
+visits += 1;
+localStorage.setItem('melda_archive_visits', visits);
+document.getElementById('visitCount').textContent = visits;
+</script>
+
 </body>
 </html>
