@@ -192,19 +192,70 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 .channel { padding: 13px 23px; border: 1px solid rgba(198,183,255,.3); border-radius: 30px; color: var(--lavender); font-size: 12px; letter-spacing: 1px; }
 
 /* WIDGET BOXES */
-.love-counter-box, .extra-section, .reason-section, .quiz-section, .bucket-section, .capsule-section, .mood-section, .wheel-section {
-    width: calc(100% - 32px); max-width: 520px; margin: 36px auto; padding: 28px 22px;
-    background: rgba(20,23,46,.72); border: 1px solid rgba(198,183,255,.3);
-    border-radius: 22px; box-shadow: 0 0 32px rgba(198,183,255,.14);
+.love-counter-box, .extra-section, .reason-section, .quiz-section, .bucket-section, .capsule-section, .mood-section, .wheel-section, .openwhen-section, .mod-card {
+    width: calc(100% - 32px); max-width: 520px; margin: 30px auto; padding: 26px 20px;
+    background: rgba(20,23,46,.74); border: 1px solid rgba(198,183,255,.28);
+    border-radius: 22px; box-shadow: 0 0 30px rgba(198,183,255,.13);
     backdrop-filter: blur(10px); text-align: center; position: relative; z-index: 2;
 }
-.counter-label, .quiz-label, .bucket-label, .capsule-label, .reason-label, .extra-label {
-    color: var(--lavender); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px;
+.counter-label, .quiz-label, .bucket-label, .capsule-label, .reason-label, .extra-label, .mod-label {
+    color: var(--lavender); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
 }
+.mod-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin-bottom: 12px; }
+.mod-sub { font-size: 13px; color: rgba(255,255,255,.78); line-height: 1.6; }
+
+/* ON THIS DAY BANNER */
+.otd-banner {
+    background: linear-gradient(135deg, rgba(155,131,232,.3), rgba(255,148,180,.22));
+    border: 1px solid rgba(255,190,215,.45); border-radius: 16px;
+    padding: 12px 16px; margin: 16px auto 0; max-width: 520px; width: calc(100% - 32px);
+    font-size: 12.5px; color: #fff; text-align: center; display: none; position: relative; z-index: 2;
+}
+
 .counter-grid, .countdown-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .counter-item, .countdown-box { padding: 14px 8px; background: rgba(198,183,255,.08); border: 1px solid rgba(198,183,255,.22); border-radius: 14px; }
 .counter-number, .countdown-num { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--lavender); display: block; }
 .counter-unit, .countdown-text { font-size: 10px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; display: block; }
+
+/* NEW MODULES HELPERS */
+.mod-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px; }
+.mod-pill-box {
+    background: rgba(255,255,255,.05); border: 1px solid rgba(198,183,255,.22);
+    border-radius: 14px; padding: 12px 10px; text-align: left;
+}
+.mod-pill-box .mp-num { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; font-weight: 700; }
+.mod-pill-box .mp-lbl { font-size: 11px; color: var(--lavender); margin-top: 2px; line-height: 1.4; }
+.mod-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; text-align: left; }
+.mod-item { background: rgba(255,255,255,.05); border: 1px solid rgba(198,183,255,.18); border-radius: 14px; padding: 12px 14px; }
+.mod-item strong { display: block; color: #fff; font-size: 13.5px; margin-bottom: 3px; }
+.mod-item span { font-size: 12px; color: rgba(255,255,255,.75); line-height: 1.5; }
+.mod-input, .mod-textarea {
+    width: 100%; margin-top: 10px; padding: 11px 14px; border-radius: 12px;
+    border: 1px solid rgba(198,183,255,.3); background: rgba(255,255,255,.06);
+    color: #fff; font-size: 13px; outline: none;
+}
+.mod-textarea { min-height: 76px; resize: vertical; }
+.mod-result-box {
+    margin-top: 12px; padding: 14px; border-radius: 14px;
+    background: rgba(198,183,255,.08); border: 1px dashed rgba(198,183,255,.35);
+    font-size: 13.5px; color: #fff; line-height: 1.5; min-height: 44px;
+    display: flex; align-items: center; justify-content: center;
+}
+.secret-unlocked {
+    display: none; margin-top: 14px; padding: 16px; border-radius: 16px;
+    background: rgba(155,131,232,.16); border: 1px solid rgba(198,183,255,.45);
+    text-align: left; font-size: 13px; color: #fff; line-height: 1.65;
+}
+
+/* OPEN WHEN GRID */
+.openwhen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+.ow-card {
+    padding: 16px 12px; border-radius: 16px; cursor: pointer;
+    background: rgba(198,183,255,.08); border: 1px solid rgba(198,183,255,.28);
+    color: #fff; font-size: 12px; line-height: 1.5; transition: .25s;
+}
+.ow-card:hover { background: rgba(198,183,255,.22); transform: translateY(-2px); }
+.ow-card span { display: block; font-size: 20px; margin-bottom: 6px; }
 
 /* MOOD TRACKER */
 .mood-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
@@ -227,12 +278,13 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 .quiz-question, .bucket-title, .capsule-title { font-family: 'Playfair Display', serif; font-size: 21px; margin-bottom: 16px; }
 .capsule-subtitle { font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 20px; }
 .quiz-options, .bucket-list { display: flex; flex-direction: column; gap: 10px; list-style: none; text-align: left; }
-.quiz-btn, .reason-btn, .hug-btn, .miss-you-btn, .envelope-btn {
-    padding: 12px 22px; border-radius: 999px; border: 1px solid rgba(198,183,255,.45);
-    background: rgba(198,183,255,.12); color: #fff; font-size: 13px; cursor: pointer; transition: .25s;
+.quiz-btn, .reason-btn, .hug-btn, .miss-you-btn, .envelope-btn, .mod-btn {
+    padding: 11px 22px; border-radius: 999px; border: 1px solid rgba(198,183,255,.45);
+    background: rgba(198,183,255,.14); color: #fff; font-size: 13px; cursor: pointer; transition: .25s;
+    margin-top: 10px;
 }
-.quiz-btn { border-radius: 12px; width: 100%; }
-.quiz-btn:hover, .reason-btn:hover, .hug-btn:hover, .miss-you-btn:hover, .envelope-btn:hover { background: rgba(198,183,255,.28); transform: translateY(-2px); }
+.quiz-btn { border-radius: 12px; width: 100%; margin-top: 0; }
+.quiz-btn:hover, .reason-btn:hover, .hug-btn:hover, .miss-you-btn:hover, .envelope-btn:hover, .mod-btn:hover { background: rgba(198,183,255,.3); transform: translateY(-2px); }
 .quiz-feedback, .miss-you-msg, .hug-status { margin-top: 14px; font-size: 13px; color: var(--lavender); min-height: 20px; }
 .bucket-item {
     display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px;
@@ -274,8 +326,6 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 /* PARTICLES */
 .rain-particle { position: fixed; top: -40px; pointer-events: none; z-index: 99999; font-weight: 600; color: var(--lavender); animation: rainFall linear forwards; }
 @keyframes rainFall { 0% { transform: translateY(-10vh); opacity: 1; } 100% { transform: translateY(115vh) rotate(25deg); opacity: 0; } }
-.floating-particle { position: fixed; pointer-events: none; z-index: 99999; animation: floatFade .9s ease-out forwards; }
-@keyframes floatFade { 0% { transform: translateY(0) scale(1); opacity: 1; } 100% { transform: translateY(-30px) scale(.5); opacity: 0; } }
 
 /* MUSIC PLAYER */
 .music-player {
@@ -359,7 +409,7 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     </div>
 </nav>
 
-<!-- TAB 1: HOME -->
+<!-- ==================== TAB 1: HOME ==================== -->
 <section class="hero" id="home">
     <div class="hero-date">EST. 13 · 11 · 2026</div>
     <h1>My Favorite<br>Human.</h1>
@@ -367,6 +417,8 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     <p class="hero-text">Some memories deserve a place beyond time. This is our little corner of the universe, a place where our story can live forever.</p>
     <a href="#story" class="hero-button">OPEN OUR ARCHIVE ↓</a>
 </section>
+
+<div class="otd-banner" id="otdBanner"></div>
 
 <div class="love-counter-box">
     <div class="counter-label">COUNTING EVERY SECOND SINCE 13 · 11 · 2026</div>
@@ -377,6 +429,12 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
         <div class="counter-item"><span class="counter-number" id="cSeconds">0</span><span class="counter-unit">Detik</span></div>
     </div>
 </div>
+
+<section class="mod-card mod-daily">
+    <div class="mod-label">PESAN HARI INI</div>
+    <h3 class="mod-title">Buat Kamu Hari Ini</h3>
+    <div class="mod-result-box" id="dailyMsgBox"></div>
+</section>
 
 <div class="mood-section">
     <div class="extra-label">MOOD HARI INI</div>
@@ -390,6 +448,12 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     <div class="mood-reply" id="moodReply"></div>
 </div>
 
+<section class="mod-card mod-countdowns">
+    <div class="mod-label">COUNTDOWN MOMEN SPESIAL</div>
+    <h3 class="mod-title">Hari Penting Kita</h3>
+    <div class="mod-grid-2" id="specialCountdowns"></div>
+</section>
+
 <section class="capsule-section">
     <div class="capsule-label">TIME CAPSULE</div>
     <h3 class="capsule-title">Menuju 1 Tahun Bersama</h3>
@@ -402,11 +466,18 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     </div>
 </section>
 
+<section class="mod-card mod-gabut">
+    <div class="mod-label">LAGI GABUT?</div>
+    <h3 class="mod-title">Pencet Ini Deh!</h3>
+    <div class="mod-result-box" id="gabutBox">Klik tombol buat ide random sekarang 😂</div>
+    <button class="mod-btn" onclick="spinGabut()">Acak Ide Aktivitas ✨</button>
+</section>
+
 <div class="visit-counter">
     Arsip ini sudah dibuka sebanyak <span id="visitCount">1</span> kali di perangkat ini.
 </div>
 
-<!-- TAB 2: STORY -->
+<!-- ==================== TAB 2: STORY ==================== -->
 <section id="story">
     <div class="section-heading">
         <div class="section-label">CHAPTER 01</div>
@@ -436,13 +507,35 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     </div>
 </section>
 
+<section class="mod-card mod-firsts">
+    <div class="mod-label">SERBA PERTAMA</div>
+    <h3 class="mod-title">Our "Firsts"</h3>
+    <div class="mod-list">
+        <div class="mod-item"><strong>Pertama kali kenal di WhatsApp</strong><span>Tahun 2020 / 2021 — nggak nyangka akhirnya balik lagi di 2026 💜</span></div>
+        <div class="mod-item"><strong>Pertama kali ketemu di 2026</strong><span>Di Alwa (Alun-Alun Wates), ditemenin segelas Nescafe Es Cap.</span></div>
+        <div class="mod-item"><strong>Makanan pertama bareng</strong><span>Nasi Goreng (Nasgor)! Sederhana tapi paling berkesan.</span></div>
+    </div>
+</section>
+
+<section class="mod-card mod-places">
+    <div class="mod-label">JEJAK KITA</div>
+    <h3 class="mod-title">Jurnal Tempat Kencan</h3>
+    <div class="mod-list">
+        <div class="mod-item"><strong>Alun-Alun Wates (Alwa)</strong><span>Awal semua cerita kita di 2026 sambil minum Nescafe Es Cap.</span></div>
+        <div class="mod-item"><strong>Pondok Inspirasi</strong><span>Ngobrol santai dan nikmatin waktu bareng.</span></div>
+        <div class="mod-item"><strong>Taman Langit Dieng</strong><span>Udara dingin, pemandangan cantik, tapi tetap paling betah liat kamu.</span></div>
+        <div class="mod-item"><strong>Ibarbo Park</strong><span>Jalan-jalan seru dan foto-foto bareng.</span></div>
+        <div class="mod-item"><strong>Hutan Pinus Pengger</strong><span>Suasana syahdu di antara pepohonan pinus.</span></div>
+    </div>
+</section>
+
 <section class="reason-section">
     <div class="reason-label">LITTLE REASONS</div>
     <div class="reason-text" id="reasonText">Klik tombol di bawah buat lihat alasannya 💜</div>
     <button class="reason-btn" onclick="nextReason()">Lihat Alasan Lain</button>
 </section>
 
-<!-- TAB 3: GALERI -->
+<!-- ==================== TAB 3: GALERI ==================== -->
 <section id="memories">
     <div class="section-heading">
         <div class="section-label">CHAPTER 03</div>
@@ -468,7 +561,7 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     </div>
 </section>
 
-<!-- TAB 4: KITA -->
+<!-- ==================== TAB 4: KITA ==================== -->
 <section id="routine">
     <div class="section-heading">
         <div class="section-label">CHAPTER 04</div>
@@ -489,6 +582,23 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     <div class="wheel-result" id="foodResult">Klik tombol buat ngacak menu!</div>
     <button class="reason-btn" onclick="spinFood()">Acak Menu Hari Ini 🍜</button>
 </div>
+
+<section class="mod-card mod-minigame">
+    <div class="mod-label">MINI GAME</div>
+    <h3 class="mod-title">Siapa yang Lebih...?</h3>
+    <div class="mod-result-box" id="gameQuestion">Klik tombol buat mulai!</div>
+    <div class="mod-sub" id="gameAnswer" style="margin-top:10px;color:var(--lavender);font-style:italic;"></div>
+    <button class="mod-btn" onclick="nextGameQ()">Pertanyaan Selanjutnya 🎲</button>
+</section>
+
+<section class="mod-card mod-playlist">
+    <div class="mod-label">SOUNDTRACK KITA</div>
+    <h3 class="mod-title">Playlist Lagu Kita</h3>
+    <div class="mod-list" id="playlistItems">
+        <div class="mod-item"><strong>Banda Neira — Sampai Jadi Debu</strong><span>Lagu yang nemenin suasana website ini.</span></div>
+        <div class="mod-item"><strong>+ Segera Ditambahkan</strong><span>Nunggu request lagu favorit dari Mella nih 🎶</span></div>
+    </div>
+</section>
 
 <section id="wishlist">
     <div class="section-heading">
@@ -525,7 +635,15 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     </ul>
 </section>
 
-<!-- TAB 5: SURAT -->
+<section class="mod-card mod-request">
+    <div class="mod-label">KIRIM REQUEST</div>
+    <h3 class="mod-title">Mau Makan / Jalan Ke Mana?</h3>
+    <p class="mod-sub">Tulis keinginan kamu minggu ini, langsung kekirim ke WhatsApp aku ya!</p>
+    <textarea class="mod-textarea" id="reqText" placeholder="Contoh: Pengen makan seblak / naspad / jalan ke mana..."></textarea>
+    <button class="mod-btn" onclick="sendWARequest()">Kirim ke WhatsApp Afda 💌</button>
+</section>
+
+<!-- ==================== TAB 5: SURAT ==================== -->
 <section id="letter">
     <div class="section-heading">
         <div class="section-label">CHAPTER 06</div>
@@ -542,6 +660,49 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
 <div class="letter-section">
     <button class="envelope-btn" onclick="openLetter()">✉ Buka Surat Rahasia</button>
 </div>
+
+<section class="openwhen-section">
+    <div class="extra-label">OPEN WHEN...</div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:20px;">Buka sesuai momennya ya</h3>
+    <div class="openwhen-grid">
+        <div class="ow-card" onclick="openOW('capek')"><span>😮‍💨</span>Buka pas lagi capek</div>
+        <div class="ow-card" onclick="openOW('kangen')"><span>🥺</span>Buka pas lagi kangen</div>
+        <div class="ow-card" onclick="openOW('bete')"><span>😤</span>Buka pas lagi bete/marah</div>
+        <div class="ow-card" onclick="openOW('tidur')"><span>🌙</span>Buka pas nggak bisa tidur</div>
+    </div>
+</section>
+
+<section class="mod-card mod-future">
+    <div class="mod-label">TIME LOCK</div>
+    <h3 class="mod-title">Surat Masa Depan</h3>
+    <p class="mod-sub" id="futureStatus"></p>
+    <div class="secret-unlocked" id="futureContent">
+        <p>Kalau surat ini sudah kebuka, berarti kita sudah sampai di 13 November 2027! Makasih ya sudah selalu bertahan, nemenin, dan jadi rumah ternyaman selama ini. 💜</p>
+    </div>
+</section>
+
+<section class="mod-card mod-voice">
+    <div class="mod-label">PESAN SUARA</div>
+    <h3 class="mod-title">Voice Note Untuk Kamu</h3>
+    <p class="mod-sub">Tinggal upload file <code>voicenote.mp3</code> ke GitHub nanti langsung bisa diputar di sini:</p>
+    <audio controls style="width:100%;margin-top:12px;">
+        <source src="voicenote.mp3" type="audio/mpeg">
+        Browser kamu belum mendukung pemutar audio.
+    </audio>
+</section>
+
+<section class="mod-card mod-riddle">
+    <div class="mod-label">GEMBOK RAHASIA</div>
+    <h3 class="mod-title">Cuma Kita yang Tahu</h3>
+    <p class="mod-sub"><strong>Pertanyaan:</strong> Di mana tempat pertama kita bertemu di 2026?</p>
+    <input type="text" class="mod-input" id="riddleInput" placeholder="Ketik jawabannya di sini...">
+    <button class="mod-btn" onclick="checkRiddle()">Buka Gembok 🔓</button>
+    <p class="mod-sub" id="riddleMsg" style="margin-top:8px;color:#ffb4c8;"></p>
+    <div class="secret-unlocked" id="riddleSecret">
+        <strong style="color:var(--lavender);">Yeay, bener! Gemboknya kebuka 💜</strong>
+        <p style="margin-top:8px;">Inget nggak hari itu di Alwa sambil minum Nescafe Es Cap? Dari momen sederhana itu, ternyata jadi awal cerita paling seru di hidupku. Makasih ya, Mella, sudah mau jalan bareng aku sampai sekarang.</p>
+    </div>
+</section>
 
 <section class="extra-section">
     <div class="extra-label">LITTLE NOTES</div>
@@ -589,6 +750,15 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
     </div>
 </div>
 
+<div class="letter-modal" id="owModal" onclick="if(event.target===this)closeOW()">
+    <div class="letter-box">
+        <button class="letter-close" onclick="closeOW()">&times;</button>
+        <h3 id="owTitle">Untuk Mella,</h3>
+        <p id="owText"></p>
+        <p style="margin-top:16px;color:var(--lavender);font-style:italic;">— Afda</p>
+    </div>
+</div>
+
 <!-- MUSIC PLAYER -->
 <audio id="bgMusic" src="Banda%20Neira%20Sampai%20Jadi%20Debu.mp3" loop preload="auto"></audio>
 <div class="music-player" onclick="toggleMusic()">
@@ -617,11 +787,11 @@ document.getElementById("menuToggle").addEventListener("click", () => {
 /* SPA TAB SYSTEM */
 const PAGE_ORDER = ['home', 'story', 'memories', 'routine', 'letter'];
 const PAGE_GROUPS = {
-    home: ['#home', '.love-counter-box', '.mood-section', '.capsule-section', '.visit-counter'],
-    story: ['#story', '#about', '.reason-section'],
+    home: ['#home', '.otd-banner', '.love-counter-box', '.mod-daily', '.mood-section', '.mod-countdowns', '.capsule-section', '.mod-gabut', '.visit-counter'],
+    story: ['#story', '#about', '.mod-firsts', '.mod-places', '.reason-section'],
     memories: ['#memories'],
-    routine: ['#routine', '.wheel-section', '#wishlist', '.quiz-section', '.bucket-section'],
-    letter: ['#letter', '.letter-section', '.extra-section', '.miss-you-wrap']
+    routine: ['#routine', '.wheel-section', '.mod-minigame', '.mod-playlist', '#wishlist', '.quiz-section', '.bucket-section', '.mod-request'],
+    letter: ['#letter', '.letter-section', '.openwhen-section', '.mod-future', '.mod-voice', '.mod-riddle', '.extra-section', '.miss-you-wrap']
 };
 let currentPageIndex = 0;
 
@@ -726,6 +896,70 @@ function updateTimers() {
 setInterval(updateTimers, 1000);
 updateTimers();
 
+/* ON THIS DAY BANNER */
+(function checkOTD() {
+    const now = new Date();
+    const d = now.getDate(), m = now.getMonth() + 1;
+    const banner = document.getElementById('otdBanner');
+    if (!banner) return;
+    let msg = "";
+    if (d === 16 && m === 1) msg = "🎉 Selamat Ulang Tahun, Mella! Semoga semua harapanmu terwujud tahun ini 💜";
+    else if (d === 6 && m === 11) msg = "🎂 Hari ini ulang tahun Afda! Jangan lupa ucapin ya wkwk";
+    else if (d === 13 && m === 11) msg = "💍 Happy Anniversary, Mella! Terima kasih sudah bertahan bersama.";
+    else if (d === 13) msg = "✨ Hari ini tanggal 13! Happy Mensiversary bulan ini ya, Mella 💜";
+    if (msg) { banner.textContent = msg; banner.style.display = "block"; }
+})();
+
+/* PESAN HARIAN */
+const dailyMessages = [
+    "Jangan lupa minum air putih hari ini ya, Mella 💜",
+    "Kalau hari ini terasa berat, tarik napas dulu. Kamu hebat banget!",
+    "Inget, masih ada nasgor, seblak, sama naspad yang nunggu kita makan bareng 😂",
+    "Terima kasih sudah jadi alasan aku senyum hari ini.",
+    "Jangan begadang ya, besok masih banyak hal seru yang menunggu.",
+    "Kalau lagi kangen, langsung chat atau pencet tombol kangen di tab Surat ya!",
+    "Semangat terus! Aku selalu dukung kamu dari sini."
+];
+(function showDaily() {
+    const box = document.getElementById('dailyMsgBox');
+    if (!box) return;
+    const idx = Math.floor(Date.now() / 86400000) % dailyMessages.length;
+    box.textContent = dailyMessages[idx];
+})();
+
+/* COUNTDOWN MOMEN SPESIAL */
+(function buildCountdowns() {
+    const wrap = document.getElementById('specialCountdowns');
+    if (!wrap) return;
+    const events = [
+        { name: "Ultah Mella (16 Jan)", m: 1, d: 16 },
+        { name: "Ultah Afda (6 Nov)", m: 11, d: 6 },
+        { name: "Anniversary (13 Nov)", m: 11, d: 13 }
+    ];
+    const now = new Date();
+    now.setHours(0,0,0,0);
+    wrap.innerHTML = events.map(ev => {
+        let target = new Date(now.getFullYear(), ev.m - 1, ev.d);
+        if (target < now) target.setFullYear(now.getFullYear() + 1);
+        const diff = Math.ceil((target - now) / 86400000);
+        const txt = diff === 0 ? "Hari ini! 🎉" : diff + " hari lagi";
+        return `<div class="mod-pill-box"><div class="mp-num">${diff === 0 ? '🎉' : diff}</div><div class="mp-lbl">${ev.name}<br>${txt}</div></div>`;
+    }).join('');
+})();
+
+/* TOMBOL LAGI GABUT */
+const gabutIdeas = [
+    "Beli Nescafe Es Cap bareng ke Alwa yuk!",
+    "Gas makan Nasi Padang (Naspad) atau Seblak hari ini!",
+    "VC 10 menit sekarang, ceritain hal random hari ini.",
+    "Tebak-tebakan receh lewat chat WhatsApp!",
+    "Makan Nasgor bareng sambil ngobrol ngalor-ngidul."
+];
+function spinGabut() {
+    const el = document.getElementById('gabutBox');
+    if (el) el.textContent = gabutIdeas[Math.floor(Math.random() * gabutIdeas.length)];
+}
+
 /* MOOD TRACKER */
 const moodReplies = {
     seneng: "Ikut seneng banget! Pertahanin terus senyumnya ya 💜",
@@ -740,7 +974,7 @@ function setMood(mood, btn) {
 }
 
 /* SPIN WHEEL MAKANAN */
-const foodList = ["Mie Ayam / Bakso", "Nasi Goreng", "Seblak", "Ayam Geprek", "Sate", "Dimsum / Jajan Pasar", "Soto", "Terserah Kamu (tapi beneran) 😂"];
+const foodList = ["Mie Ayam / Bakso", "Nasi Goreng", "Seblak", "Ayam Geprek", "Sate", "Dimsum", "Soto", "Nasi Padang (Naspad)", "Warmindo / Burjo", "Bakmi Jawa", "Pecel Lele", "Gacoan / Mie Pedas", "Terserah Kamu (tapi beneran) 😂"];
 function spinFood() {
     const el = document.getElementById("foodResult");
     let count = 0;
@@ -749,6 +983,85 @@ function spinFood() {
         count++;
         if (count > 12) clearInterval(timer);
     }, 90);
+}
+
+/* MINI GAME: SIAPA YANG LEBIH...? */
+const gameList = [
+    { q: "Siapa yang paling sering bingung mau makan apa?", a: "Jelas kita berdua, ujung-ujungnya balik ke nasgor, seblak, atau naspad 😂" },
+    { q: "Siapa yang paling sering bilang 'terserah'?", a: "Hmm... kayaknya nggak perlu dijawab, sudah tahu sendiri kan? 😝" },
+    { q: "Siapa yang paling gampang kangen?", a: "Aku sih, soalnya setiap buka HP yang kepikiran kamu duluan." },
+    { q: "Siapa yang paling susah tidur kalau malam?", a: "Hayoo ngaku yang suka scroll sampai larut malam!" }
+];
+let gameIdx = 0;
+function nextGameQ() {
+    const item = gameList[gameIdx % gameList.length];
+    document.getElementById('gameQuestion').textContent = item.q;
+    document.getElementById('gameAnswer').textContent = item.a;
+    gameIdx++;
+}
+
+/* KIRIM REQUEST KE WHATSAPP */
+function sendWARequest() {
+    const text = document.getElementById('reqText').value.trim();
+    if (!text) { alert("Tulis dulu mau request apa ya! 😊"); return; }
+    const msg = encodeURIComponent("Halo Afda! Aku mau request dari The MELDA Archive: " + text);
+    window.open("https://wa.me/6283105157273?text=" + msg, "_blank");
+}
+
+/* AMPLOP OPEN WHEN */
+const owMessages = {
+    capek: {
+        title: "Kalau kamu lagi capek...",
+        text: "Tarik napas pelan-pelan ya. Nggak semua hal harus selesai hari ini. Kalau mau cerita atau cuma butuh ditemenin diem, chat aku aja."
+    },
+    kangen: {
+        title: "Kalau kamu lagi kangen...",
+        text: "Buka lagi foto-foto kita di tab Galeri ya. Sabar sebentar, nanti kita ketemu, makan bareng, dan ngobrol panjang lagi kayak biasa."
+    },
+    bete: {
+        title: "Kalau kamu lagi bete atau marah...",
+        text: "Maafin aku ya kalau ada kata atau sikapku yang bikin kamu nggak nyaman. Kita ngobrol pelan-pelan ya, aku nggak mau kita diem-dieman lama."
+    },
+    tidur: {
+        title: "Kalau kamu nggak bisa tidur...",
+        text: "Letakin HP sebentar habis baca ini ya. Putar lagu Banda Neira di pojok kiri, tarik napas dalam-dalam. Selamat istirahat, Mella."
+    }
+};
+function openOW(key) {
+    document.getElementById('owTitle').textContent = owMessages[key].title;
+    document.getElementById('owText').textContent = owMessages[key].text;
+    document.getElementById('owModal').classList.add('active');
+}
+function closeOW() { document.getElementById('owModal').classList.remove('active'); }
+
+/* SURAT MASA DEPAN (TERKUNCI SAMPAI 13 NOV 2027) */
+(function checkFutureLetter() {
+    const unlockDate = new Date(2027, 10, 13);
+    const now = new Date();
+    const status = document.getElementById('futureStatus');
+    const content = document.getElementById('futureContent');
+    if (!status || !content) return;
+    if (now >= unlockDate) {
+        status.textContent = "Surat masa depan sudah terbuka! 💜";
+        content.style.display = "block";
+    } else {
+        const days = Math.ceil((unlockDate - now) / 86400000);
+        status.textContent = "🔒 Terkunci! Surat ini baru bisa dibuka pada 13 November 2027 (" + days + " hari lagi).";
+    }
+})();
+
+/* TEKA-TEKI GEMBOK RAHASIA */
+function checkRiddle() {
+    const ans = document.getElementById('riddleInput').value.trim().toLowerCase().replace(/\s+/g, ' ');
+    const msg = document.getElementById('riddleMsg');
+    const secret = document.getElementById('riddleSecret');
+    if (ans.includes('alwa') || ans.includes('alun alun wates') || ans.includes('alun-alun wates')) {
+        msg.textContent = "";
+        secret.style.display = "block";
+    } else {
+        msg.textContent = "Masa lupa sih? Clue: tempat pertama kita minum Nescafe Es Cap di 2026 😆";
+        secret.style.display = "none";
+    }
 }
 
 /* MEMORIES */
