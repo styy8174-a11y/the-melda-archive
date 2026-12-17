@@ -924,6 +924,109 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     to { transform: rotateY(-360deg); }
 }
 
+/* GLOW LAVENDER & AMPLOP SURAT DIGITAL */
+
+.memory-card,
+.carousel-3d-item,
+.chapter-card {
+    box-shadow: 0 0 24px rgba(198, 183, 255, 0.14), 0 12px 32px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.35s ease, transform 0.35s ease;
+}
+
+.memory-card:hover,
+.carousel-3d-item:hover {
+    box-shadow: 0 0 36px rgba(198, 183, 255, 0.35), 0 14px 36px rgba(0, 0, 0, 0.6);
+}
+
+.letter-section {
+    text-align: center;
+    padding: 50px 20px 70px;
+}
+
+.envelope-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border-radius: 999px;
+    border: 1px solid rgba(198, 183, 255, 0.45);
+    background: rgba(198, 183, 255, 0.12);
+    color: var(--white);
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 0 24px rgba(198, 183, 255, 0.2);
+    transition: all 0.3s ease;
+}
+
+.envelope-btn:hover {
+    background: rgba(198, 183, 255, 0.25);
+    box-shadow: 0 0 36px rgba(198, 183, 255, 0.45);
+    transform: translateY(-2px);
+}
+
+.letter-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(8, 10, 22, 0.8);
+    backdrop-filter: blur(10px);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.letter-modal.active {
+    display: flex;
+    animation: fadeInLetter 0.35s ease;
+}
+
+.letter-box {
+    max-width: 480px;
+    width: 100%;
+    background: linear-gradient(160deg, rgba(24, 27, 56, 0.95), rgba(14, 16, 36, 0.98));
+    border: 1px solid rgba(198, 183, 255, 0.4);
+    border-radius: 22px;
+    padding: 32px 26px;
+    text-align: left;
+    color: var(--white);
+    box-shadow: 0 0 50px rgba(198, 183, 255, 0.22);
+    position: relative;
+}
+
+.letter-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--lavender);
+    margin-bottom: 14px;
+    font-size: 22px;
+}
+
+.letter-box p {
+    font-size: 14px;
+    line-height: 1.8;
+    opacity: 0.92;
+    margin-bottom: 12px;
+}
+
+.letter-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    color: var(--lavender);
+    font-size: 24px;
+    cursor: pointer;
+}
+
+@keyframes fadeInLetter {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
 </style>
 </head>
 
@@ -1631,6 +1734,32 @@ function toggleAllMemories() {
 }
 
 renderMemories();
+</script>
+
+<!-- AMPLOP SURAT DIGITAL -->
+<div class="letter-section">
+    <button class="envelope-btn" onclick="openLetter()">
+        <span>✉</span> Buka Surat Rahasia
+    </button>
+</div>
+
+<div class="letter-modal" id="letterModal" onclick="if(event.target === this) closeLetter()">
+    <div class="letter-box">
+        <button class="letter-close" onclick="closeLetter()">&times;</button>
+        <h3>Untuk Mella,</h3>
+        <p>Terima kasih sudah jadi alasan sederhana di balik banyaknya tawa sejak 13 November 2026. Dari hal-hal kecil yang nggak pernah direncanakan sampai kebiasaan yang diam-diam paling ditunggu.</p>
+        <p>Semoga arsip kecil ini selalu bisa bikin kamu senyum kapan pun kamu membukanya. Jangan lupa jaga diri, ya.</p>
+        <p style="margin-top: 18px; color: var(--lavender); font-style: italic;">— Dari yang selalu menghargai setiap momen bersamamu.</p>
+    </div>
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById('letterModal').classList.add('active');
+}
+function closeLetter() {
+    document.getElementById('letterModal').classList.remove('active');
+}
 </script>
 </body>
 </html>
