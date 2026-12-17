@@ -1195,6 +1195,52 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     text-decoration: line-through;
     opacity: 0.55;
 }
+
+/* TOMBOL KANGEN & HUJAN HATI */
+.miss-you-wrap {
+    text-align: center;
+    padding: 50px 20px 80px;
+}
+
+.miss-you-btn {
+    padding: 15px 30px;
+    border-radius: 999px;
+    border: 1px solid rgba(198, 183, 255, 0.6);
+    background: linear-gradient(135deg, rgba(198, 183, 255, 0.25), rgba(130, 100, 255, 0.25));
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 0 28px rgba(198, 183, 255, 0.35);
+    backdrop-filter: blur(8px);
+    transition: all 0.25s ease;
+}
+
+.miss-you-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 42px rgba(198, 183, 255, 0.65);
+}
+
+.miss-you-msg {
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--lavender);
+    min-height: 22px;
+    font-style: italic;
+}
+
+.floating-particle {
+    position: fixed;
+    pointer-events: none;
+    z-index: 99999;
+    animation: floatFade 1.4s ease-out forwards;
+}
+
+@keyframes floatFade {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-110px) scale(1.4); opacity: 0; }
+}
+
 </style>
 </head>
 
@@ -2072,6 +2118,56 @@ document.querySelectorAll('#bucketList input[type="checkbox"]').forEach(cb => {
         localStorage.setItem(key, cb.checked);
         cb.closest('.bucket-item').classList.toggle('done', cb.checked);
     });
+});
+</script>
+<!-- TOMBOL KANGEN & SPARKLE -->
+<div class="miss-you-wrap">
+    <button class="miss-you-btn" onclick="sendLove()">Pencet Kalau Kangen 💜</button>
+    <div class="miss-you-msg" id="missYouMsg"></div>
+</div>
+
+<script>
+const loveNotes = [
+    "Sama, aku juga kangen! 🥰",
+    "Buka foto-foto di atas ya biar senyum lagi ✨",
+    "Cepetan ketemu & makan bareng lagi yuk! 🍜",
+    "Nonton DHOT DESIGN & TEKOTOK dulu biar nggak gabut 😄",
+    "Makasih udah jadi bagian favorit di hari-hariku 💜"
+];
+
+function sendLove() {
+    const msg = loveNotes[Math.floor(Math.random() * loveNotes.length)];
+    document.getElementById('missYouMsg').textContent = msg;
+
+    const emojis = ['💜', '✨', '🤍', '⭐', '💫'];
+    for (let i = 0; i < 22; i++) {
+        const p = document.createElement('span');
+        p.className = 'floating-particle';
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.top = (65 + Math.random() * 25) + 'vh';
+        p.style.fontSize = (16 + Math.random() * 18) + 'px';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1400);
+    }
+}
+
+/* EFEK PERCIKAN BINTANG SAAT GERAKIN KURSOR / SENTUH */
+let lastSparkle = 0;
+document.addEventListener('pointermove', (e) => {
+    const now = Date.now();
+    if (now - lastSparkle < 90) return;
+    lastSparkle = now;
+
+    const s = document.createElement('span');
+    s.className = 'floating-particle';
+    s.textContent = '✦';
+    s.style.left = e.clientX + 'px';
+    s.style.top = e.clientY + 'px';
+    s.style.fontSize = '10px';
+    s.style.color = '#c6b7ff';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 900);
 });
 </script>
 </body>
