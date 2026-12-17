@@ -2745,5 +2745,210 @@ localStorage.setItem('melda_archive_visits', visits);
 document.getElementById('visitCount').textContent = visits;
 </script>
 
+<!-- === SISTEM TAB HALAMAN (SPA) & BOTTOM NAV === -->
+<style>
+  /* Sembunyikan semua halaman secara default kecuali yang aktif */
+  .page-hidden {
+    display: none !important;
+  }
+  .page-active {
+    display: block !important;
+    animation: fadeInPage 0.45s ease forwards;
+  }
+  @keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Ruang bawah biar konten nggak ketutup navigasi */
+  body {
+    padding-bottom: 92px !important;
+  }
+
+  /* Navigasi Bawah ala Aplikasi HP */
+  .bottom-nav {
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 460px;
+    background: rgba(16, 20, 44, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+    padding: 8px 6px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 999;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  }
+  .bottom-nav button {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 11px;
+    font-family: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 10px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+  .bottom-nav button .nav-icon {
+    font-size: 17px;
+  }
+  .bottom-nav button.active {
+    color: #fff;
+    background: rgba(155, 131, 232, 0.28);
+    box-shadow: 0 0 12px rgba(155, 131, 232, 0.35);
+  }
+
+  /* Tombol Lanjut / Kembali di bawah tiap halaman */
+  .page-pager {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 460px;
+    margin: 28px auto 12px;
+    padding: 0 18px;
+  }
+  .page-pager button {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f5f3ff;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.25s ease;
+  }
+  .page-pager button:hover {
+    background: rgba(155, 131, 232, 0.3);
+  }
+  .page-pager button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+  }
+</style>
+
+<!-- Bottom Navigation Bar -->
+<nav class="bottom-nav" id="bottomNav">
+  <button onclick="showPage('home')" data-target="home" class="active">
+    <span class="nav-icon">🏠</span><span>Home</span>
+  </button>
+  <button onclick="showPage('story')" data-target="story">
+    <span class="nav-icon">📖</span><span>Story</span>
+  </button>
+  <button onclick="showPage('memories')" data-target="memories">
+    <span class="nav-icon">📸</span><span>Galeri</span>
+  </button>
+  <button onclick="showPage('routine')" data-target="routine">
+    <span class="nav-icon">✨</span><span>Kita</span>
+  </button>
+  <button onclick="showPage('letter')" data-target="letter">
+    <span class="nav-icon">💌</span><span>Surat</span>
+  </button>
+</nav>
+
+<script>
+  // Kelompok halaman (mengambil ID section yang sudah ada di index.html kamu)
+  const PAGE_ORDER = ['home', 'story', 'memories', 'routine', 'letter'];
+
+  // Pemetaan ID section mana saja yang masuk ke tiap tab
+  const PAGE_GROUPS = {
+    home: ['home'],
+    story: ['story', 'about'],
+    memories: ['memories'],
+    routine: ['routine', 'wishlist'],
+    letter: ['letter']
+  };
+
+  let currentPageIndex = 0;
+
+  function showPage(pageId) {
+    const idx = PAGE_ORDER.indexOf(pageId);
+    if (idx === -1) return;
+    currentPageIndex = idx;
+
+    // 1. Sembunyikan semua section yang dikelola
+    Object.values(PAGE_GROUPS).flat().forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('page-active');
+        el.classList.add('page-hidden');
+      }
+    });
+
+    // 2. Tampilkan hanya section milik tab yang dipilih
+    PAGE_GROUPS[pageId].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.remove('page-hidden');
+        el.classList.add('page-active');
+      }
+    });
+
+    // 3. Love counter box selalu tampil di tab Home saja
+    const loveBox = document.querySelector('.love-counter-box');
+    if (loveBox) {
+      loveBox.classList.toggle('page-hidden', pageId !== 'home');
+      loveBox.classList.toggle('page-active', pageId === 'home');
+    }
+
+    // 4. Update tombol aktif di navigasi bawah
+    document.querySelectorAll('#bottomNav button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.target === pageId);
+    });
+
+    // 5. Update tombol Next / Prev
+    const prevBtn = document.getElementById('btnPrevPage');
+    const nextBtn = document.getElementById('btnNextPage');
+    if (prevBtn) prevBtn.disabled = currentPageIndex === 0;
+    if (nextBtn) nextBtn.disabled = currentPageIndex === PAGE_ORDER.length - 1;
+
+    // 6. Kembalikan scroll ke paling atas dengan mulus
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextPage() {
+    if (currentPageIndex < PAGE_ORDER.length - 1) {
+      showPage(PAGE_ORDER[currentPageIndex + 1]);
+    }
+  }
+
+  function prevPage() {
+    if (currentPageIndex > 0) {
+      showPage(PAGE_ORDER[currentPageIndex - 1]);
+    }
+  }
+
+  // Tambahkan tombol Sebelumnya / Berikutnya tepat di atas footer
+  document.addEventListener('DOMContentLoaded', () => {
+    const footer = document.querySelector('footer');
+    const pager = document.createElement('div');
+    pager.className = 'page-pager';
+    pager.innerHTML = `
+      <button id="btnPrevPage" onclick="prevPage()">← Sebelumnya</button>
+      <button id="btnNextPage" onclick="nextPage()">Berikutnya →</button>
+    `;
+    if (footer) {
+      footer.parentNode.insertBefore(pager, footer);
+    } else {
+      document.body.appendChild(pager);
+    }
+
+    // Jalankan tampilan awal di tab Home
+    showPage('home');
+  });
+</script>
+
 </body>
 </html>
