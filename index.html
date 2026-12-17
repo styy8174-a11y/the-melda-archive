@@ -1028,18 +1028,19 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
 }
 
 /* LIGHTBOX KLIK FOTO */
+
 .lightbox-modal {
     display: none;
     position: fixed;
     inset: 0;
     z-index: 10000;
-    background: rgba(6, 8, 18, 0.88);
-    backdrop-filter: blur(12px);
+    background: rgba(6, 8, 18, 0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     align-items: center;
     justify-content: center;
     padding: 20px;
 }
-
 .lightbox-modal.active {
     display: flex;
     animation: fadeInLightbox 0.25s ease;
