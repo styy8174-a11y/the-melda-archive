@@ -2865,16 +2865,16 @@ document.getElementById('visitCount').textContent = visits;
 </nav>
 
 <script>
-  // Kelompok halaman (mengambil ID section yang sudah ada di index.html kamu)
+<script>
   const PAGE_ORDER = ['home', 'story', 'memories', 'routine', 'letter'];
 
-  // Pemetaan ID section mana saja yang masuk ke tiap tab
+  // Daftar selector (bisa #id atau .class) untuk tiap tab
   const PAGE_GROUPS = {
-    home: ['home'],
-    story: ['story', 'about'],
-    memories: ['memories'],
-    routine: ['routine', 'wishlist'],
-    letter: ['letter']
+    home: ['#home', '.love-counter-box', '.capsule-section', '.visit-counter'],
+    story: ['#story', '#about', '.reason-section'],
+    memories: ['#memories'],
+    routine: ['#routine', '#wishlist', '.quiz-section', '.bucket-section'],
+    letter: ['#letter', '.letter-section', '.extra-section', '.miss-you-wrap']
   };
 
   let currentPageIndex = 0;
@@ -2884,43 +2884,34 @@ document.getElementById('visitCount').textContent = visits;
     if (idx === -1) return;
     currentPageIndex = idx;
 
-    // 1. Sembunyikan semua section yang dikelola
-    Object.values(PAGE_GROUPS).flat().forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
+    // 1. Sembunyikan semua elemen di semua tab
+    Object.values(PAGE_GROUPS).flat().forEach(selector => {
+      document.querySelectorAll(selector).forEach(el => {
         el.classList.remove('page-active');
         el.classList.add('page-hidden');
-      }
+      });
     });
 
-    // 2. Tampilkan hanya section milik tab yang dipilih
-    PAGE_GROUPS[pageId].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) {
+    // 2. Tampilkan hanya elemen milik tab yang aktif
+    PAGE_GROUPS[pageId].forEach(selector => {
+      document.querySelectorAll(selector).forEach(el => {
         el.classList.remove('page-hidden');
         el.classList.add('page-active');
-      }
+      });
     });
 
-    // 3. Love counter box selalu tampil di tab Home saja
-    const loveBox = document.querySelector('.love-counter-box');
-    if (loveBox) {
-      loveBox.classList.toggle('page-hidden', pageId !== 'home');
-      loveBox.classList.toggle('page-active', pageId === 'home');
-    }
-
-    // 4. Update tombol aktif di navigasi bawah
+    // 3. Update tombol aktif di Bottom Navigation
     document.querySelectorAll('#bottomNav button').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.target === pageId);
     });
 
-    // 5. Update tombol Next / Prev
+    // 4. Update tombol Sebelumnya / Berikutnya
     const prevBtn = document.getElementById('btnPrevPage');
     const nextBtn = document.getElementById('btnNextPage');
     if (prevBtn) prevBtn.disabled = currentPageIndex === 0;
     if (nextBtn) nextBtn.disabled = currentPageIndex === PAGE_ORDER.length - 1;
 
-    // 6. Kembalikan scroll ke paling atas dengan mulus
+    // 5. Scroll mulus ke paling atas
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -2936,7 +2927,7 @@ document.getElementById('visitCount').textContent = visits;
     }
   }
 
-  // Tambahkan tombol Sebelumnya / Berikutnya tepat di atas footer
+  // Tambahkan tombol Sebelumnya / Berikutnya di atas footer
   document.addEventListener('DOMContentLoaded', () => {
     const footer = document.querySelector('footer');
     const pager = document.createElement('div');
@@ -2951,17 +2942,21 @@ document.getElementById('visitCount').textContent = visits;
       document.body.appendChild(pager);
     }
 
-    // Jalankan tampilan awal di tab Home
+    // Tampilkan halaman awal (Home)
     showPage('home');
   });
 
-document.querySelectorAll('a[href="#story"]').forEach(el => {
-  el.addEventListener('click', (e) => {
-    e.preventDefault();
-    showPage('story');
+  // Hubungkan tombol "OPEN OUR ARCHIVE" & semua link navbar ke tab
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const target = link.getAttribute('href').replace('#', '');
+      if (target === 'home') { e.preventDefault(); showPage('home'); }
+      else if (target === 'story' || target === 'about') { e.preventDefault(); showPage('story'); }
+      else if (target === 'memories') { e.preventDefault(); showPage('memories'); }
+      else if (target === 'routine' || target === 'wishlist') { e.preventDefault(); showPage('routine'); }
+      else if (target === 'letter') { e.preventDefault(); showPage('letter'); }
+    });
   });
-});
-
 </script>
 
 </body>
