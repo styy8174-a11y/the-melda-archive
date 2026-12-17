@@ -1329,6 +1329,134 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     color: rgba(255, 255, 255, 0.75);
     margin-top: 6px;
 }
+
+/* 1. SCROLL METER */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #9b87f5, #c6b7ff, #ffffff);
+    box-shadow: 0 0 12px rgba(198, 183, 255, 0.8);
+    z-index: 99999;
+    transition: width 0.1s ease-out;
+}
+
+/* 2. EFEK AURORA MALAM */
+.aurora-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(130, 100, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 70%, rgba(198, 183, 255, 0.14), transparent 50%);
+    animation: auroraDrift 14s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift {
+    0% { transform: scale(1) translate(0, 0); opacity: 0.7; }
+    100% { transform: scale(1.12) translate(-2%, 3%); opacity: 1; }
+}
+
+/* 3. ALASAN AKU SUKA KAMU */
+.reason-section {
+    max-width: 520px;
+    margin: 50px auto;
+    padding: 32px 24px;
+    text-align: center;
+    background: rgba(20, 23, 46, 0.72);
+    border: 1px solid rgba(198, 183, 255, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 0 32px rgba(198, 183, 255, 0.14);
+    backdrop-filter: blur(10px);
+}
+
+.reason-label {
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.reason-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    color: var(--white);
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    transition: opacity 0.25s ease;
+}
+
+.reason-btn {
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 1px solid rgba(198, 183, 255, 0.45);
+    background: rgba(198, 183, 255, 0.12);
+    color: var(--white);
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.reason-btn:hover {
+    background: rgba(198, 183, 255, 0.28);
+    transform: translateY(-2px);
+}
+
+/* 4. PIRINGAN MUSIK BERPUTAR (POJOK KIRI BAWAH) */
+.vinyl-badge {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px 8px 8px;
+    border-radius: 999px;
+    background: rgba(16, 19, 38, 0.78);
+    border: 1px solid rgba(198, 183, 255, 0.35);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+.vinyl-disc {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: conic-gradient(#1f2340, #c6b7ff, #1f2340, #7c6cf0, #1f2340);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    position: relative;
+    animation: spinVinyl 4s linear infinite;
+}
+
+.vinyl-disc::after {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border-radius: 50%;
+    background: #0d1024;
+}
+
+.vinyl-text {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.5px;
+}
+
+@keyframes spinVinyl {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
 </style>
 </head>
 
@@ -2316,6 +2444,57 @@ function updateCountdown() {
 
 setInterval(updateCountdown, 1000);
 updateCountdown();
+</script>
+<!-- SCROLL METER & AURORA -->
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="aurora-bg"></div>
+
+<!-- ALASAN AKU SUKA KAMU -->
+<section class="reason-section">
+    <div class="reason-label">LITTLE REASONS</div>
+    <div class="reason-text" id="reasonText">Klik tombol di bawah buat lihat alasannya 💜</div>
+    <button class="reason-btn" onclick="nextReason()">Lihat Alasan Lain</button>
+</section>
+
+<!-- PIRINGAN MUSIK BERPUTAR -->
+<div class="vinyl-badge">
+    <div class="vinyl-disc"></div>
+    <div class="vinyl-text">Banda Neira</div>
+</div>
+
+<script>
+// 1. Update Scroll Meter
+window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const percent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('scrollProgress').style.width = percent + '%';
+});
+
+// 2. Generator Alasan
+const reasonsList = [
+    "Cara kamu ketawa pas nonton DHOT DESIGN & TEKOTOK.",
+    "Kamu selalu bikin hal sederhana jadi terasa spesial.",
+    "Obrolan random kita yang nggak pernah ada habisnya.",
+    "Momen konyol kayak pas maskeran bareng.",
+    "Kamu selalu jadi diri sendiri tanpa harus pura-pura.",
+    "Setiap kali makan bareng kamu, rasanya lebih tenang.",
+    "Kehadiran kamu sejak 13 November 2026.",
+    "Ekspresi kamu di 53 foto yang tersimpan di galeri atas.",
+    "Sabarnya kamu ngadepin aku yang susah ngungkapin perasaan.",
+    "Karena kamu ya kamu, Mella."
+];
+
+let reasonIdx = 0;
+function nextReason() {
+    const el = document.getElementById('reasonText');
+    el.style.opacity = 0;
+    setTimeout(() => {
+        el.textContent = reasonsList[reasonIdx];
+        el.style.opacity = 1;
+        reasonIdx = (reasonIdx + 1) % reasonsList.length;
+    }, 220);
+}
 </script>
 </body>
 </html>
