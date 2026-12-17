@@ -1128,7 +1128,73 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     color: var(--lavender);
     min-height: 20px;
 }
+/* BUCKET LIST BARENG */
+.bucket-section {
+    max-width: 520px;
+    margin: 60px auto;
+    padding: 32px 24px;
+    background: rgba(20, 23, 46, 0.72);
+    border: 1px solid rgba(198, 183, 255, 0.3);
+    border-radius: 22px;
+    box-shadow: 0 0 32px rgba(198, 183, 255, 0.14);
+    backdrop-filter: blur(10px);
+}
 
+.bucket-label {
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.bucket-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.bucket-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bucket-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: rgba(198, 183, 255, 0.07);
+    border: 1px solid rgba(198, 183, 255, 0.2);
+    color: var(--white);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.bucket-item:hover {
+    background: rgba(198, 183, 255, 0.16);
+}
+
+.bucket-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--lavender);
+    cursor: pointer;
+}
+
+.bucket-item.done span {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
 </style>
 </head>
 
@@ -1981,6 +2047,32 @@ function loadQuiz() {
 }
 
 loadQuiz();
+</script>
+<!-- BUCKET LIST BARENG -->
+<section class="bucket-section">
+    <div class="bucket-label">FUTURE PLANS</div>
+    <h3 class="bucket-title">Our Bucket List</h3>
+    <ul class="bucket-list" id="bucketList">
+        <li class="bucket-item"><input type="checkbox" data-id="b1"><span>Makan bareng sambil maraton DHOT DESIGN & TEKOTOK</span></li>
+        <li class="bucket-item"><input type="checkbox" data-id="b2"><span>Maskeran bareng lagi & bikin video kocak</span></li>
+        <li class="bucket-item"><input type="checkbox" data-id="b3"><span>Nyobain tempat makan atau kafe baru yang belum pernah didatengin</span></li>
+        <li class="bucket-item"><input type="checkbox" data-id="b4"><span>Foto bareng lebih banyak biar arsip ini makin penuh</span></li>
+        <li class="bucket-item"><input type="checkbox" data-id="b5"><span>Rayain 1 tahun sejak 13 November 2026</span></li>
+    </ul>
+</section>
+
+<script>
+document.querySelectorAll('#bucketList input[type="checkbox"]').forEach(cb => {
+    const key = 'melda_bucket_' + cb.dataset.id;
+    if (localStorage.getItem(key) === 'true') {
+        cb.checked = true;
+        cb.closest('.bucket-item').classList.add('done');
+    }
+    cb.addEventListener('change', () => {
+        localStorage.setItem(key, cb.checked);
+        cb.closest('.bucket-item').classList.toggle('done', cb.checked);
+    });
+});
 </script>
 </body>
 </html>
