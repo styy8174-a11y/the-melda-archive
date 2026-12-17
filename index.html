@@ -1229,16 +1229,42 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     font-style: italic;
 }
 
+.rain-particle {
+    position: fixed;
+    top: -40px;
+    pointer-events: none;
+    z-index: 99999;
+    font-weight: 600;
+    color: var(--lavender);
+    text-shadow: 0 0 12px rgba(198, 183, 255, 0.7);
+    white-space: nowrap;
+    animation: rainFall linear forwards;
+}
+
+@keyframes rainFall {
+    0% {
+        transform: translateY(-10vh) rotate(0deg);
+        opacity: 1;
+    }
+    85% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(115vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
 .floating-particle {
     position: fixed;
     pointer-events: none;
     z-index: 99999;
-    animation: floatFade 1.4s ease-out forwards;
+    animation: floatFade 0.9s ease-out forwards;
 }
 
 @keyframes floatFade {
     0% { transform: translateY(0) scale(1); opacity: 1; }
-    100% { transform: translateY(-110px) scale(1.4); opacity: 0; }
+    100% { transform: translateY(-30px) scale(0.5); opacity: 0; }
 }
 
 /* TIME CAPSULE COUNTDOWN */
@@ -2190,10 +2216,10 @@ document.querySelectorAll('#bucketList input[type="checkbox"]').forEach(cb => {
 
 <script>
 const loveNotes = [
-    "Sama, aku juga kangen! 🥰",
+    "Wopyuu banyakkk! 💜",
+    "Sama, aku juga kangen! Wopyuu banyakk 🥰",
     "Buka foto-foto di atas ya biar senyum lagi ✨",
-    "Cepetan ketemu & makan bareng lagi yuk! 🍜",
-    "Nonton DHOT DESIGN & TEKOTOK dulu biar nggak gabut 😄",
+    "Cepetan ketemu & makan bareng lagi yuk! Wopyuu 🍜",
     "Makasih udah jadi bagian favorit di hari-hariku 💜"
 ];
 
@@ -2201,19 +2227,24 @@ function sendLove() {
     const msg = loveNotes[Math.floor(Math.random() * loveNotes.length)];
     document.getElementById('missYouMsg').textContent = msg;
 
-    const emojis = ['💜', '✨', '🤍', '⭐', '💫'];
-    for (let i = 0; i < 22; i++) {
+    const items = ['💜', '✨', '🤍', '⭐', '💫', 'Wopyuu!'];
+    for (let i = 0; i < 30; i++) {
         const p = document.createElement('span');
-        p.className = 'floating-particle';
-        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        p.style.left = Math.random() * 100 + 'vw';
-        p.style.top = (65 + Math.random() * 25) + 'vh';
-        p.style.fontSize = (16 + Math.random() * 18) + 'px';
+        p.className = 'rain-particle';
+        const pick = items[Math.floor(Math.random() * items.length)];
+        p.textContent = pick;
+        p.style.left = Math.random() * 95 + 'vw';
+        p.style.fontSize = pick === 'Wopyuu!' ? '15px' : (18 + Math.random() * 18) + 'px';
+        
+        const duration = 2.2 + Math.random() * 2;
+        p.style.animationDuration = duration + 's';
+        p.style.animationDelay = (Math.random() * 0.6) + 's';
+
         document.body.appendChild(p);
-        setTimeout(() => p.remove(), 1400);
+        setTimeout(() => p.remove(), (duration + 0.7) * 1000);
     }
 }
-
+    
 /* EFEK PERCIKAN BINTANG SAAT GERAKIN KURSOR / SENTUH */
 let lastSparkle = 0;
 document.addEventListener('pointermove', (e) => {
