@@ -1619,6 +1619,12 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     color: var(--lavender);
     font-weight: 600;
 }
+/* Geser pemutar musik Banda Neira ke atas agar tidak menabrak bottom nav */
+.music-player, #musicPlayer {
+  bottom: 90px !important;
+  left: 16px !important;
+  z-index: 1000 !important;
+}
 </style>
 </head>
 
@@ -2948,6 +2954,14 @@ document.getElementById('visitCount').textContent = visits;
     // Jalankan tampilan awal di tab Home
     showPage('home');
   });
+
+document.querySelectorAll('a[href="#story"]').forEach(el => {
+  el.addEventListener('click', (e) => {
+    e.preventDefault();
+    showPage('story');
+  });
+});
+
 </script>
 
 </body>
