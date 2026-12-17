@@ -1462,6 +1462,47 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     0% { opacity: 0.15; transform: scale(0.7); }
     100% { opacity: 1; transform: scale(1.25); }
 }
+/* PERAPIAN SEMUA BAGIAN BARU */
+.extra-section,
+.reason-section,
+.quiz-section,
+.bucket-section,
+.capsule-section {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin: 44px auto;
+    padding: 30px 22px;
+    box-sizing: border-box;
+    border-radius: 22px;
+    background: rgba(20, 23, 46, 0.72);
+    border: 1px solid rgba(198, 183, 255, 0.3);
+    box-shadow: 0 0 32px rgba(198, 183, 255, 0.14);
+    backdrop-filter: blur(10px);
+    position: relative;
+    z-index: 2;
+}
+
+.miss-you-wrap {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin: 44px auto 24px;
+    padding: 16px 0;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.visit-counter {
+    margin: 12px auto 90px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Pastikan bintang di belakang kartu, tapi tidak ketutup background */
+.stars-layer {
+    z-index: 0;
+}
 </style>
 </head>
 
