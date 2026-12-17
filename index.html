@@ -1241,6 +1241,68 @@ document.querySelector(".hero-button")?.addEventListener("click", () => {
     100% { transform: translateY(-110px) scale(1.4); opacity: 0; }
 }
 
+/* TIME CAPSULE COUNTDOWN */
+.capsule-section {
+    max-width: 520px;
+    margin: 50px auto 70px;
+    padding: 32px 24px;
+    text-align: center;
+    background: rgba(20, 23, 46, 0.72);
+    border: 1px solid rgba(198, 183, 255, 0.35);
+    border-radius: 22px;
+    box-shadow: 0 0 36px rgba(198, 183, 255, 0.16);
+    backdrop-filter: blur(10px);
+}
+
+.capsule-label {
+    color: var(--lavender);
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.capsule-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--white);
+    margin-bottom: 6px;
+}
+
+.capsule-subtitle {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 24px;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.countdown-box {
+    background: rgba(198, 183, 255, 0.08);
+    border: 1px solid rgba(198, 183, 255, 0.25);
+    border-radius: 14px;
+    padding: 14px 8px;
+}
+
+.countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--lavender);
+    font-weight: bold;
+    line-height: 1.1;
+}
+
+.countdown-text {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    margin-top: 6px;
+}
 </style>
 </head>
 
@@ -2169,6 +2231,60 @@ document.addEventListener('pointermove', (e) => {
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 900);
 });
+</script>
+
+<!-- TIME CAPSULE COUNTDOWN -->
+<section class="capsule-section">
+    <div class="capsule-label">TIME CAPSULE</div>
+    <h3 class="capsule-title">Menuju 1 Tahun Bersama</h3>
+    <p class="capsule-subtitle">Hitung mundur menuju 13 November 2027</p>
+    <div class="countdown-grid">
+        <div class="countdown-box">
+            <div class="countdown-num" id="cdDays">00</div>
+            <div class="countdown-text">Hari</div>
+        </div>
+        <div class="countdown-box">
+            <div class="countdown-num" id="cdHours">00</div>
+            <div class="countdown-text">Jam</div>
+        </div>
+        <div class="countdown-box">
+            <div class="countdown-num" id="cdMinutes">00</div>
+            <div class="countdown-text">Menit</div>
+        </div>
+        <div class="countdown-box">
+            <div class="countdown-num" id="cdSeconds">00</div>
+            <div class="countdown-text">Detik</div>
+        </div>
+    </div>
+</section>
+
+<script>
+const targetDate = new Date("November 13, 2027 00:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+        document.querySelector(".capsule-title").textContent = "Happy 1st Anniversary! 💜";
+        document.querySelector(".capsule-subtitle").textContent = "Satu tahun penuh cerita, terima kasih sudah bertahan sampai sini ✨";
+        document.querySelector(".countdown-grid").style.display = "none";
+        return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("cdDays").textContent = String(days).padStart(2, '0');
+    document.getElementById("cdHours").textContent = String(hours).padStart(2, '0');
+    document.getElementById("cdMinutes").textContent = String(minutes).padStart(2, '0');
+    document.getElementById("cdSeconds").textContent = String(seconds).padStart(2, '0');
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
 </script>
 </body>
 </html>
