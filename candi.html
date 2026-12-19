@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candi Agung Melda</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 25%, #1c1942 0%, #0d0f29 50%, #070917 100%);
+      color: #f3f0ff;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      overflow-x: hidden;
+      position: relative;
+      padding: 32px 20px 28px;
+      text-align: center;
+    }
+
+    /* Bintang Latar */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .star {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: twinkle var(--duration) ease-in-out infinite;
+      opacity: var(--opacity);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      z-index: 2;
+      max-width: 520px;
+      animation: fadeInDown 1s ease;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 999px;
+      background: rgba(198, 183, 255, 0.12);
+      border: 1px solid rgba(198, 183, 255, 0.25);
+      color: #c6b7ff;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 600;
+      background: linear-gradient(135deg, #ffffff 0%, #c6b7ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: rgba(243, 240, 255, 0.72);
+      line-height: 1.5;
+    }
+
+    /* Area Visual Candi */
+    .scene {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 560px;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .moon {
+      position: absolute;
+      top: 10px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8dc 0%, #e0c8ff 55%, rgba(168, 139, 250, 0) 75%);
+      box-shadow: 0 0 60px 18px rgba(198, 183, 255, 0.35);
+      z-index: 1;
+      animation: pulseGlow 4s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+
+    .temple-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      filter: drop-shadow(0 0 22px rgba(167, 139, 250, 0.25));
+      animation: floatUp 1.2s ease;
+    }
+
+    .ground {
+      width: 100%;
+      height: 14px;
+      margin-top: -4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(198, 183, 255, 0.35), transparent);
+      z-index: 2;
+    }
+
+    /* Kartu Pesan & Tombol */
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(198, 183, 255, 0.18);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-top: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(243, 240, 255, 0.85);
+      margin-bottom: 14px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.2s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e9d5ff;
+      border: 1px solid rgba(198, 183, 255, 0.25);
+    }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #c6b7ff;
+      min-height: 18px;
+      font-style: italic;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <header class="header">
+    <span class="badge">Dibangun 1 Malam via GitHub Pages</span>
+    <h1>Candi Agung Melda</h1>
+    <p class="subtitle">Karena jin lagi lembur, jadi Bandung Bondowoso-nya turun tangan langsung pakai HTML &amp; CSS.</p>
+  </header>
+
+  <main class="scene">
+    <div class="moon"></div>
+
+    <!-- Siluet Candi SVG -->
+    <svg class="temple-svg" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg">
+      <!-- Puncak / Ratna -->
+      <polygon points="200,18 192,48 208,48" fill="#1b1838" stroke="#c6b7ff" stroke-width="1.5"/>
+      <rect x="184" y="48" width="32" height="14" rx="2" fill="#161430" stroke="#c6b7ff" stroke-width="1.2"/>
+
+      <!-- Atap Tingkat Atas -->
+      <polygon points="172,62 228,62 238,88 162,88" fill="#14122b" stroke="#a78bfa" stroke-width="1.2"/>
+      <!-- Menara Kecil Kiri/Kanan Atas -->
+      <polygon points="154,68 148,88 160,88" fill="#1b1838" stroke="#c6b7ff" stroke-width="1"/>
+      <polygon points="246,68 240,88 252,88" fill="#1b1838" stroke="#c6b7ff" stroke-width="1"/>
+
+      <!-- Atap Tingkat Tengah -->
+      <rect x="140" y="88" width="120" height="22" rx="2" fill="#121026" stroke="#a78bfa" stroke-width="1.2"/>
+      <polygon points="122,110 278,110 290,142 110,142" fill="#100e24" stroke="#8b5cf6" stroke-width="1.2"/>
+
+      <!-- Badan Candi Utama -->
+      <rect x="115" y="142" width="170" height="78" fill="#0e0d21" stroke="#a78bfa" stroke-width="1.5"/>
+
+      <!-- Pintu Gerbang Candi (Bercahaya Hangat) -->
+      <path d="M180,220 L180,174 Q200,154 220,174 L220,220 Z" fill="url(#doorGlow)" stroke="#c6b7ff" stroke-width="1.5"/>
+
+      <!-- Relung / Jendela Samping -->
+      <rect x="135" y="164" width="24" height="36" rx="4" fill="#1c1942" stroke="#8b5cf6" stroke-width="1"/>
+      <rect x="241" y="164" width="24" height="36" rx="4" fill="#1c1942" stroke="#8b5cf6" stroke-width="1"/>
+
+      <!-- Candi Perwara (Kecil) Kiri -->
+      <polygon points="64,158 58,176 70,176" fill="#161430" stroke="#a78bfa" stroke-width="1"/>
+      <rect x="44" y="176" width="40" height="64" fill="#0e0d21" stroke="#8b5cf6" stroke-width="1.2"/>
+      <path d="M56,240 L56,214 Q64,204 72,214 L72,240 Z" fill="#1c1942" stroke="#c6b7ff" stroke-width="1"/>
+
+      <!-- Candi Perwara (Kecil) Kanan -->
+      <polygon points="336,158 330,176 342,176" fill="#161430" stroke="#a78bfa" stroke-width="1"/>
+      <rect x="316" y="176" width="40" height="64" fill="#0e0d21" stroke="#8b5cf6" stroke-width="1.2"/>
+      <path d="M328,240 L328,214 Q336,204 344,214 L344,240 Z" fill="#1c1942" stroke="#c6b7ff" stroke-width="1"/>
+
+      <!-- Teras / Pondasi Berundak -->
+      <rect x="85" y="220" width="230" height="24" fill="#110f26" stroke="#a78bfa" stroke-width="1.2"/>
+      <rect x="30" y="244" width="340" height="26" fill="#0c0b1c" stroke="#8b5cf6" stroke-width="1.2"/>
+      <rect x="10" y="270" width="380" height="32" fill="#090817" stroke="#c6b7ff" stroke-width="1.2"/>
+
+      <!-- Tangga Tengah -->
+      <rect x="174" y="220" width="52" height="12" fill="#1c1942" stroke="#c6b7ff" stroke-width="1"/>
+      <rect x="166" y="232" width="68" height="12" fill="#19163a" stroke="#c6b7ff" stroke-width="1"/>
+      <rect x="158" y="244" width="84" height="14" fill="#161430" stroke="#c6b7ff" stroke-width="1"/>
+      <rect x="150" y="258" width="100" height="14" fill="#131129" stroke="#c6b7ff" stroke-width="1"/>
+      <rect x="142" y="272" width="116" height="30" fill="#100e24" stroke="#c6b7ff" stroke-width="1"/>
+
+      <defs>
+        <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fde68a" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#a78bfa" stop-opacity="0.4"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <div class="ground"></div>
+  </main>
+
+  <section class="card">
+    <p>
+      Katanya minta candi? Nih udah jadi <strong>1 dari 1.000</strong>. Kurang 999 lagi? Ah, nggak usah banyak-banyak, cukup satu aja tapi yang bangun tulus buat kamu.
+    </p>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="tambahCandi()">+ Bangun 1 Candi Lagi</button>
+      <a class="btn btn-secondary" href="./index.html">← Balik ke Arsip</a>
+    </div>
+    <div class="toast" id="toast">Total candi saat ini: 1 candi</div>
+  </section>
+
+  <script>
+    // Generate bintang otomatis
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 65; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      const size = Math.random() * 2.5 + 1;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      star.style.top = `${Math.random() * 75}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      star.style.setProperty('--duration', `${Math.random() * 3 + 2}s`);
+      star.style.setProperty('--opacity', Math.random() * 0.7 + 0.3);
+      starsContainer.appendChild(star);
+    }
+
+    // Interaksi tombol tambah candi
+    let jumlah = 1;
+    function tambahCandi() {
+      jumlah++;
+      const toast = document.getElementById('toast');
+      if (jumlah < 10) {
+        toast.textContent = `Total candi saat ini: ${jumlah} candi. Sabar ya, tukangnya cuma Afda.`;
+      } else if (jumlah === 10) {
+        toast.textContent = `Udah 10 candi nih! Masih kurang?`;
+      } else {
+        toast.textContent = `Total candi: ${jumlah} candi. Udah sah jadi Roro Jonggrang modern nih!`;
+      }
+    }
+  </script>
+</body>
+</html>
