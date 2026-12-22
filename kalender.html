@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalender Momen — The Melda Archive</title>
+  <style>
+    :root {
+      --bg: #111318;
+      --card: #1a1d24;
+      --accent: #f4a261;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --line: #2e3440;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
+      padding: 20px; display: flex; flex-direction: column; align-items: center;
+    }
+    .container { width: 100%; max-width: 480px; }
+    .top-nav {
+      display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .top-nav a {
+      text-decoration: none; color: var(--muted); background: var(--card);
+      border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px;
+      font-size: 13px;
+    }
+    .top-nav a.active { color: #111; background: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 14px;
+    }
+    button {
+      background: var(--card); color: var(--text); border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px;
+      text-align: center;
+    }
+    .day-name { font-size: 12px; color: var(--muted); padding-bottom: 4px; }
+    .day {
+      background: var(--card); padding: 12px 0; border-radius: 10px;
+      position: relative; cursor: pointer; font-size: 14px;
+      border: 1px solid transparent;
+    }
+    .day.empty { background: transparent; cursor: default; }
+    .day.has-moment { border-color: var(--accent); font-weight: 700; }
+    .day.has-moment::after {
+      content: ""; width: 6px; height: 6px; background: var(--accent);
+      border-radius: 50%; position: absolute; bottom: 5px; left: 50%;
+      transform: translateX(-50%);
+    }
+    .day.selected { background: var(--accent); color: #111; }
+    .detail-card {
+      margin-top: 18px; background: var(--card); padding: 18px;
+      border-radius: 14px; border: 1px solid var(--line); display: none;
+    }
+    .detail-card.show { display: block; }
+    .meta { font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+    .story { line-height: 1.6; color: #e2e8f0; margin: 10px 0; }
+    .photos { display: flex; gap: 8px; overflow-x: auto; margin-top: 10px; }
+    .photos img {
+      height: 135px; border-radius: 8px; object-fit: cover; cursor: zoom-in;
+    }
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(0,0,0,.88);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .lightbox.show { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="index.html">Beranda</a>
+      <a href="kalender.html" class="active">Kalender</a>
+      <a href="candi.html">Candi</a>
+    </nav>
+
+    <div class="header">
+      <button onclick="ubahBulan(-1)">&lt;</button>
+      <h2 id="bulanTahun" style="margin:0; font-size:18px;"></h2>
+      <button onclick="ubahBulan(1)">&gt;</button>
+    </div>
+
+    <div class="grid" id="kalenderGrid"></div>
+
+    <div class="detail-card" id="detailCard">
+      <div class="meta" id="detailMeta"></div>
+      <h3 id="detailJudul" style="margin:4px 0;"></h3>
+      <p class="story" id="detailCerita"></p>
+      <div class="photos" id="detailFoto"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('show')">
+    <img id="lightboxImg" alt="Preview kenangan" />
+  </div>
+
+  <script>
+    let dataMomen = [];
+    let tglAktif = new Date(2026, 11, 1);
+
+    const namaBulan = [
+      "Januari","Februari","Maret","April","Mei","Juni",
+      "Juli","Agustus","September","Oktober","November","Desember"
+    ];
+    const namaHari = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
+
+    async function muatData() {
+      try {
+        const res = await fetch("momen.json");
+        dataMomen = await res.json();
+      } catch (e) {
+        dataMomen = [];
+      }
+      renderKalender();
+      tampilkanDetail("2026-12-21", dataMomen.find(m => m.tanggal === "2026-12-21"));
+    }
+
+    function ubahBulan(arah) {
+      tglAktif.setMonth(tglAktif.getMonth() + arah);
+      renderKalender();
+      document.getElementById("detailCard").classList.remove("show");
+    }
+
+    function renderKalender() {
+      const grid = document.getElementById("kalenderGrid");
+      grid.innerHTML = "";
+      const thn = tglAktif.getFullYear();
+      const bln = tglAktif.getMonth();
+
+      document.getElementById("bulanTahun").textContent = `${namaBulan[bln]} ${thn}`;
+
+      namaHari.forEach(h => {
+        const el = document.createElement("div");
+        el.className = "day-name";
+        el.textContent = h;
+        grid.appendChild(el);
+      });
+
+      const hariPertama = new Date(thn, bln, 1).getDay();
+      const jumlahHari = new Date(thn, bln + 1, 0).getDate();
+
+      for (let i = 0; i < hariPertama; i++) {
+        const kosong = document.createElement("div");
+        kosong.className = "day empty";
+        grid.appendChild(kosong);
+      }
+
+      for (let d = 1; d <= jumlahHari; d++) {
+        const formatTgl = `${thn}-${String(bln + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+        const momenHariIni = dataMomen.find(m => m.tanggal === formatTgl);
+
+        const el = document.createElement("div");
+        el.className = "day" + (momenHariIni ? " has-moment" : "") + (formatTgl === "2026-12-21" ? " selected" : "");
+        el.textContent = d;
+
+        el.onclick = () => {
+          document.querySelectorAll(".day").forEach(x => x.classList.remove("selected"));
+          el.classList.add("selected");
+          tampilkanDetail(formatTgl, momenHariIni);
+        };
+        grid.appendChild(el);
+      }
+    }
+
+    function tampilkanDetail(tgl, momen) {
+      const card = document.getElementById("detailCard");
+      const meta = document.getElementById("detailMeta");
+      const judul = document.getElementById("detailJudul");
+      const cerita = document.getElementById("detailCerita");
+      const fotoBox = document.getElementById("detailFoto");
+
+      card.classList.add("show");
+      fotoBox.innerHTML = "";
+
+      if (!momen) {
+        meta.textContent = tgl;
+        judul.textContent = "Belum ada catatan";
+        cerita.textContent = "Tanggal ini masih kosong. Tambahin nanti di momen.json ya.";
+        return;
+      }
+
+      meta.textContent = `${momen.tanggal} • ${momen.lokasi} • ${momen.mood}`;
+      judul.textContent = momen.judul;
+      cerita.textContent = momen.cerita;
+
+      (momen.foto || []).forEach(src => {
+        const img = document.createElement("img");
+        img.src = src;
+        img.onclick = () => {
+          document.getElementById("lightboxImg").src = src;
+          document.getElementById("lightbox").classList.add("show");
+        };
+        fotoBox.appendChild(img);
+      });
+    }
+
+    muatData();
+  </script>
+</body>
+</html>
