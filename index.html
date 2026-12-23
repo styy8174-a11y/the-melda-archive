@@ -124,42 +124,166 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 
 /* HERO */
 .hero {
-    min-height: 76vh; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; text-align: center; padding: 120px 20px 24px;
+    min-height: 68vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 120px 20px 18px;
 }
-.hero-date { color: var(--lavender); letter-spacing: 5px; font-size: 11px; margin-bottom: 24px; }
+.hero-date { color: var(--lavender); letter-spacing: 5px; font-size: 11px; margin-bottom: 22px; }
 .hero h1 {
-    font-family: 'Playfair Display', serif; font-size: clamp(52px, 10vw, 100px); font-weight: 400; line-height: 1.1;
+    font-family: 'Playfair Display', serif; font-size: clamp(50px, 10vw, 96px); font-weight: 400; line-height: 1.1;
     background: linear-gradient(110deg, #fff, #c6b7ff, #8bb9f5);
     -webkit-background-clip: text; background-clip: text; color: transparent;
 }
-.hero-subtitle { font-family: 'Playfair Display', serif; font-size: clamp(19px, 3vw, 27px); font-style: italic; color: #c7c1e9; margin-top: 18px; }
-.hero-text { color: var(--muted); font-size: 13px; line-height: 2; margin-top: 18px; max-width: 430px; }
+.hero-subtitle { font-family: 'Playfair Display', serif; font-size: clamp(19px, 3vw, 27px); font-style: italic; color: #c7c1e9; margin-top: 16px; }
+.hero-text { color: var(--muted); font-size: 13px; line-height: 2; margin-top: 16px; max-width: 430px; }
 
-/* ALBUM MUSIK KOTAK DI BAWAH HERO */
-.album-card {
-    width: calc(100% - 32px); max-width: 420px; margin: 26px auto 12px; padding: 16px;
-    border-radius: 20px; background: rgba(20,23,46,.82);
-    border: 1px solid rgba(198,183,255,.3); box-shadow: 0 12px 32px rgba(0,0,0,.4);
-    display: flex; align-items: center; gap: 14px; position: relative; z-index: 2;
+/* iOS ALBUM MUSIK WIDGET */
+.ios-player-card {
+    width: calc(100% - 32px);
+    max-width: 340px;
+    margin: 24px auto 16px;
+    padding: 18px;
+    border-radius: 28px;
+    background: rgba(20, 23, 46, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,.12);
+    position: relative;
+    z-index: 2;
 }
-.album-cover {
-    width: 64px; height: 64px; border-radius: 14px; flex-shrink: 0;
-    background: linear-gradient(135deg, #6d5dfc, #c6b7ff 65%, #8bb9f5);
-    display: flex; align-items: center; justify-content: center;
-    color: #090b18; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 20px;
+.ios-cover-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 26px rgba(0,0,0,.45);
 }
-.album-info { flex: 1; text-align: left; min-width: 0; }
-.album-tag { font-size: 9.5px; letter-spacing: 2px; text-transform: uppercase; color: var(--lavender); }
-.album-title { font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.album-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
-.album-controls { display: flex; gap: 8px; }
-.album-btn {
-    width: 38px; height: 38px; border-radius: 12px;
-    border: 1px solid rgba(198,183,255,.4); background: rgba(198,183,255,.14);
-    color: #fff; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+.ios-cover-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 36px rgba(8, 11, 28, 0.35);
+    pointer-events: none;
 }
-.album-btn:hover { background: rgba(198,183,255,.3); }
+.ios-cover-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    display: block;
+}
+.ios-meta {
+    text-align: left;
+    margin-bottom: 14px;
+}
+.ios-source {
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 3px;
+}
+.ios-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+}
+.ios-artist {
+    font-size: 13px;
+    color: rgba(255,255,255,.68);
+    margin-top: 2px;
+}
+.ios-progress-wrap {
+    margin-bottom: 14px;
+}
+.ios-seek {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.22);
+    outline: none;
+    cursor: pointer;
+}
+.ios-seek::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 8px rgba(198,183,255,.8);
+}
+.ios-time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: rgba(255,255,255,.62);
+    margin-top: 6px;
+}
+.ios-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 14px;
+}
+.ios-ctrl-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    cursor: pointer;
+    opacity: .9;
+    transition: .2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.ios-ctrl-btn:hover { opacity: 1; transform: scale(1.08); }
+.ios-ctrl-btn.play-main {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.28);
+    font-size: 20px;
+}
+.ios-ctrl-btn:disabled { opacity: .35; cursor: not-allowed; transform: none; }
+.ios-volume-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.ios-mute-btn {
+    background: none;
+    border: none;
+    color: rgba(255,255,255,.85);
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px;
+}
+.ios-vol {
+    -webkit-appearance: none;
+    appearance: none;
+    flex: 1;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.22);
+    outline: none;
+    cursor: pointer;
+}
+.ios-vol::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #fff;
+}
 
 /* CARDS */
 .story-container, .routine-card, .wishlist-card, .letter-card {
@@ -171,10 +295,10 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 .letter-card h3 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; margin-bottom: 24px; color: var(--lavender); }
 .signature { color: var(--lavender); font-family: 'Playfair Display', serif; font-style: italic; font-size: 23px; margin-top: 28px; }
 
-/* ABOUT MELLA */
+/* ABOUT MELLA & AFDA */
 .about-container { max-width: 1000px; margin: auto; display: flex; align-items: center; gap: 55px; }
 .mella-photo {
-    width: 340px; max-width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 25%;
+    width: 340px; max-width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 22%;
     flex-shrink: 0; border-radius: 24px; border: 1px solid rgba(255,255,255,.2);
     box-shadow: 0 15px 45px rgba(164,130,255,.25); transition: transform .4s ease;
 }
@@ -212,13 +336,13 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 .channel { padding: 13px 23px; border: 1px solid rgba(198,183,255,.3); border-radius: 30px; color: var(--lavender); font-size: 12px; letter-spacing: 1px; }
 
 /* WIDGET BOXES */
-.love-counter-box, .extra-section, .reason-section, .quiz-section, .bucket-section, .capsule-section, .mood-section, .wheel-section, .openwhen-section, .mod-card {
+.love-counter-box, .extra-section, .quiz-section, .bucket-section, .capsule-section, .mood-section, .wheel-section, .openwhen-section, .mod-card {
     width: calc(100% - 32px); max-width: 520px; margin: 24px auto; padding: 26px 20px;
     background: rgba(20,23,46,.74); border: 1px solid rgba(198,183,255,.28);
     border-radius: 22px; box-shadow: 0 0 30px rgba(198,183,255,.13);
     backdrop-filter: blur(10px); text-align: center; position: relative; z-index: 2;
 }
-.counter-label, .quiz-label, .bucket-label, .capsule-label, .reason-label, .extra-label, .mod-label {
+.counter-label, .quiz-label, .bucket-label, .capsule-label, .extra-label, .mod-label {
     color: var(--lavender); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; font-weight: 600;
 }
 .mod-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin-bottom: 12px; }
@@ -264,8 +388,8 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 .cal-meta { font-size: 11.5px; color: var(--lavender); letter-spacing: .5px; margin-bottom: 6px; }
 .cal-title { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; margin-bottom: 10px; }
 .cal-story { font-size: 13.5px; line-height: 1.85; color: var(--muted); white-space: pre-line; }
-.cal-photos { display: flex; gap: 10px; overflow-x: auto; margin-top: 14px; padding-bottom: 4px; }
-.cal-photos img { height: 140px; border-radius: 12px; object-fit: cover; cursor: zoom-in; border: 1px solid rgba(255,255,255,.15); flex: 0 0 auto; }
+.cal-photos { display: flex; gap: 10px; overflow-x: auto; margin-top: 14px; padding-bottom: 6px; }
+.cal-photos img { height: 150px; border-radius: 12px; object-fit: cover; cursor: zoom-in; border: 1px solid rgba(255,255,255,.15); flex: 0 0 auto; }
 .cal-status { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
 
 /* ON THIS DAY BANNER */
@@ -289,1123 +413,4 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 }
 .mod-pill-box .mp-num { font-family: 'Playfair Display', serif; font-size: 22px; color: #fff; font-weight: 700; }
 .mod-pill-box .mp-lbl { font-size: 11px; color: var(--lavender); margin-top: 2px; line-height: 1.4; }
-.mod-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; text-align: left; }
-.mod-item { background: rgba(255,255,255,.05); border: 1px solid rgba(198,183,255,.18); border-radius: 14px; padding: 12px 14px; }
-.mod-item strong { display: block; color: #fff; font-size: 13.5px; margin-bottom: 3px; }
-.mod-item span { font-size: 12px; color: rgba(255,255,255,.75); line-height: 1.5; }
-.mod-input, .mod-textarea {
-    width: 100%; margin-top: 10px; padding: 11px 14px; border-radius: 12px;
-    border: 1px solid rgba(198,183,255,.3); background: rgba(255,255,255,.06);
-    color: #fff; font-size: 13px; outline: none;
-}
-.mod-textarea { min-height: 76px; resize: vertical; }
-.mod-result-box {
-    margin-top: 12px; padding: 14px; border-radius: 14px;
-    background: rgba(198,183,255,.08); border: 1px dashed rgba(198,183,255,.35);
-    font-size: 13.5px; color: #fff; line-height: 1.5; min-height: 44px;
-    display: flex; align-items: center; justify-content: center;
-}
-.secret-unlocked {
-    display: none; margin-top: 14px; padding: 16px; border-radius: 16px;
-    background: rgba(155,131,232,.16); border: 1px solid rgba(198,183,255,.45);
-    text-align: left; font-size: 13px; color: #fff; line-height: 1.65;
-}
-
-/* OPEN WHEN GRID */
-.openwhen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
-.ow-card {
-    padding: 16px 12px; border-radius: 16px; cursor: pointer;
-    background: rgba(198,183,255,.08); border: 1px solid rgba(198,183,255,.28);
-    color: #fff; font-size: 12px; line-height: 1.5; transition: .25s;
-}
-.ow-card:hover { background: rgba(198,183,255,.22); transform: translateY(-2px); }
-.ow-card span { display: block; font-size: 20px; margin-bottom: 6px; }
-
-/* MOOD TRACKER */
-.mood-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
-.mood-btn {
-    padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(198,183,255,.3);
-    background: rgba(255,255,255,.05); color: #fff; font-size: 12px; cursor: pointer; transition: .25s;
-}
-.mood-btn:hover, .mood-btn.active { background: rgba(155,131,232,.35); border-color: var(--lavender); }
-.mood-reply { margin-top: 14px; font-size: 13px; color: var(--lavender); min-height: 20px; font-style: italic; }
-
-/* SPIN WHEEL */
-.wheel-result {
-    margin: 16px auto; padding: 16px; border-radius: 14px;
-    background: rgba(255,255,255,.05); border: 1px dashed rgba(198,183,255,.4);
-    font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; min-height: 58px;
-    display: flex; align-items: center; justify-content: center;
-}
-
-/* QUIZ & BUCKET */
-.quiz-question, .bucket-title, .capsule-title { font-family: 'Playfair Display', serif; font-size: 21px; margin-bottom: 16px; }
-.capsule-subtitle { font-size: 13px; color: rgba(255,255,255,.7); margin-bottom: 16px; }
-.quiz-options, .bucket-list { display: flex; flex-direction: column; gap: 10px; list-style: none; text-align: left; }
-.quiz-btn, .reason-btn, .hug-btn, .miss-you-btn, .envelope-btn, .mod-btn {
-    padding: 11px 22px; border-radius: 999px; border: 1px solid rgba(198,183,255,.45);
-    background: rgba(198,183,255,.14); color: #fff; font-size: 13px; cursor: pointer; transition: .25s;
-    margin-top: 10px;
-}
-.quiz-btn { border-radius: 12px; width: 100%; margin-top: 0; }
-.quiz-btn:hover, .reason-btn:hover, .hug-btn:hover, .miss-you-btn:hover, .envelope-btn:hover, .mod-btn:hover { background: rgba(198,183,255,.3); transform: translateY(-2px); }
-.quiz-feedback, .miss-you-msg, .hug-status { margin-top: 14px; font-size: 13px; color: var(--lavender); min-height: 20px; }
-.bucket-item {
-    display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px;
-    background: rgba(198,183,255,.07); border: 1px solid rgba(198,183,255,.2); font-size: 14px; cursor: pointer;
-}
-.bucket-item input { width: 18px; height: 18px; accent-color: var(--lavender); }
-.bucket-item.done span { text-decoration: line-through; opacity: .55; }
-
-/* QUOTE, TYPEWRITER & HUG */
-.reason-text, .rotating-quote {
-    font-family: 'Playfair Display', serif; font-size: 18px; font-style: italic;
-    min-height: 54px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; transition: opacity .3s;
-}
-.typewriter-text { font-size: 14px; color: var(--lavender); min-height: 24px; }
-.typewriter-cursor { display: inline-block; width: 2px; height: 14px; background: var(--lavender); margin-left: 3px; vertical-align: middle; animation: blinkCursor .8s infinite; }
-@keyframes blinkCursor { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
-.hug-bar-wrap { width: 100%; height: 10px; background: rgba(255,255,255,.08); border-radius: 999px; margin: 16px 0 8px; overflow: hidden; display: none; }
-.hug-bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #9b87f5, #c6b7ff, #fff); transition: width .12s linear; }
-.letter-section, .miss-you-wrap { text-align: center; margin: 28px auto; position: relative; z-index: 2; }
-.visit-counter { text-align: center; font-size: 12px; color: rgba(255,255,255,.55); margin: 20px auto; position: relative; z-index: 2; }
-.visit-counter span { color: var(--lavender); font-weight: 600; }
-
-/* MODALS */
-.lightbox, .letter-modal {
-    display: none; position: fixed; inset: 0; z-index: 10000;
-    background: rgba(6,8,18,.82); backdrop-filter: blur(12px);
-    align-items: center; justify-content: center; padding: 20px;
-}
-.lightbox.active, .letter-modal.active { display: flex; }
-.lightbox img { max-width: 90%; max-height: 85vh; border-radius: 15px; }
-.lightbox-close, .letter-close { position: absolute; top: 20px; right: 26px; background: none; border: none; color: #fff; font-size: 32px; cursor: pointer; }
-.letter-box {
-    max-width: 480px; width: 100%; padding: 32px 26px; border-radius: 22px; text-align: left; position: relative;
-    background: linear-gradient(160deg, rgba(24,27,56,.96), rgba(14,16,36,.98)); border: 1px solid rgba(198,183,255,.4);
-}
-.letter-box h3 { font-family: 'Playfair Display', serif; color: var(--lavender); margin-bottom: 14px; font-size: 22px; }
-.letter-box p { font-size: 14px; line-height: 1.8; margin-bottom: 12px; color: #fff; }
-
-/* PARTICLES */
-.rain-particle { position: fixed; top: -40px; pointer-events: none; z-index: 99999; font-weight: 600; color: var(--lavender); animation: rainFall linear forwards; }
-@keyframes rainFall { 0% { transform: translateY(-10vh); opacity: 1; } 100% { transform: translateY(115vh) rotate(25deg); opacity: 0; } }
-
-/* PAGER & BOTTOM NAV */
-.page-pager { display: flex; justify-content: space-between; gap: 12px; max-width: 520px; margin: 28px auto 12px; padding: 0 18px; position: relative; z-index: 2; }
-.page-pager button {
-    flex: 1; padding: 12px 16px; border-radius: 14px; border: 1px solid rgba(255,255,255,.16);
-    background: rgba(255,255,255,.06); color: var(--white); font-size: 13px; cursor: pointer;
-}
-.page-pager button:hover { background: rgba(155,131,232,.3); }
-.page-pager button:disabled { opacity: .3; cursor: not-allowed; }
-
-.bottom-nav {
-    position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
-    width: calc(100% - 20px); max-width: 560px; padding: 8px 6px;
-    background: rgba(16,20,44,.92); backdrop-filter: blur(16px);
-    border: 1px solid rgba(255,255,255,.14); border-radius: 22px;
-    display: flex; justify-content: space-around; align-items: center;
-    z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,.5);
-}
-.bottom-nav button {
-    background: transparent; border: none; color: rgba(255,255,255,.55);
-    font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    padding: 6px 6px; border-radius: 14px; cursor: pointer; transition: .25s;
-}
-.bottom-nav button .nav-icon { font-size: 15px; }
-.bottom-nav button.active { color: #fff; background: rgba(155,131,232,.32); box-shadow: 0 0 12px rgba(155,131,232,.35); }
-
-footer { padding: 30px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,.07); position: relative; z-index: 2; }
-footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-height: 2.2; }
-
-@media(max-width: 800px) {
-    .nav-links { display: none; position: absolute; top: 65px; left: 0; width: 100%; padding: 25px; background: rgba(10,13,34,.97); border-radius: 20px; flex-direction: column; gap: 22px; }
-    .nav-links.active { display: flex; }
-    .menu-toggle { display: block; }
-    .about-container { flex-direction: column; text-align: center; gap: 30px; }
-}
-</style>
-</head>
-<body>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-<canvas id="stars"></canvas>
-<div class="stars-layer" id="starsLayer"></div>
-
-<!-- PIN LOCK SCREEN -->
-<div id="pinOverlay">
-    <div class="pin-card">
-        <div class="pin-badge">Arsip Pribadi</div>
-        <h2>The MELDA Archive</h2>
-        <p class="pin-hint">Masukkan 6 digit tanggal spesial kita (DDMMYY)</p>
-        <input type="password" id="pinInput" class="pin-input" maxlength="6" inputmode="numeric" placeholder="••••••" autocomplete="off">
-        <button type="button" class="pin-btn" onclick="checkPin()">Buka Arsip</button>
-        <div class="pin-error" id="pinError"></div>
-    </div>
-</div>
-
-<!-- NAVBAR -->
-<nav class="navbar">
-    <a href="#home" class="logo">THE MELDA ARCHIVE</a>
-    <button class="menu-toggle" id="menuToggle">☰</button>
-    <div class="nav-links" id="navLinks">
-        <a href="#home">BERANDA</a>
-        <a href="#story">CERITA KITA</a>
-        <a href="#memories">KENANGAN</a>
-        <a href="#routine">KITA</a>
-        <a href="#calendar">KALENDER</a>
-        <a href="#random">PERMINTAAN RANDOM</a>
-        <a href="#letter">SURAT</a>
-    </div>
-</nav>
-
-<!-- ==================== TAB 1: BERANDA ==================== -->
-<section class="hero" id="home">
-    <div class="hero-date">EST. 13 · 11 · 2026</div>
-    <h1>My Favorite<br>Human.</h1>
-    <div class="hero-subtitle">A little place dedicated to you.</div>
-    <p class="hero-text">Beberapa kenangan layak punya tempat melampaui waktu. Ini sudut kecil semesta kita, tempat cerita kita hidup selamanya.</p>
-</section>
-
-<!-- KARTU ALBUM MUSIK KOTAK -->
-<audio id="bgMusic" src="Banda%20Neira%20Sampai%20Jadi%20Debu.mp3" loop preload="auto"></audio>
-<div class="album-card">
-    <div class="album-cover">BN</div>
-    <div class="album-info">
-        <div class="album-tag">Album Kecil</div>
-        <div class="album-title">Sampai Jadi Debu</div>
-        <div class="album-sub" id="musicStatus">Banda Neira · Siap diputar</div>
-    </div>
-    <div class="album-controls">
-        <button type="button" class="album-btn" id="musicIcon" onclick="toggleMusic()" title="Play / Pause">▶</button>
-        <button type="button" class="album-btn" id="muteIcon" onclick="toggleMute()" title="Mute / Unmute">🔊</button>
-    </div>
-</div>
-
-<div class="otd-banner" id="otdBanner"></div>
-
-<div class="love-counter-box">
-    <div class="counter-label">MENGHITUNG SETIAP DETIK SEJAK 13 · 11 · 2026</div>
-    <div class="counter-grid">
-        <div class="counter-item"><span class="counter-number" id="cDays">0</span><span class="counter-unit">Hari</span></div>
-        <div class="counter-item"><span class="counter-number" id="cHours">0</span><span class="counter-unit">Jam</span></div>
-        <div class="counter-item"><span class="counter-number" id="cMinutes">0</span><span class="counter-unit">Menit</span></div>
-        <div class="counter-item"><span class="counter-number" id="cSeconds">0</span><span class="counter-unit">Detik</span></div>
-    </div>
-</div>
-
-<section class="capsule-section">
-    <div class="capsule-label">KAPSUL WAKTU</div>
-    <h3 class="capsule-title">Menuju 1 Tahun Bersama</h3>
-    <p class="capsule-subtitle">Hitung mundur menuju 13 November 2027</p>
-    <div class="countdown-grid">
-        <div class="countdown-box"><div class="countdown-num" id="cdDays">00</div><div class="countdown-text">Hari</div></div>
-        <div class="countdown-box"><div class="countdown-num" id="cdHours">00</div><div class="countdown-text">Jam</div></div>
-        <div class="countdown-box"><div class="countdown-num" id="cdMinutes">00</div><div class="countdown-text">Menit</div></div>
-        <div class="countdown-box"><div class="countdown-num" id="cdSeconds">00</div><div class="countdown-text">Detik</div></div>
-    </div>
-</section>
-
-<section class="mod-card mod-daily">
-    <div class="mod-label">PESAN HARI INI</div>
-    <h3 class="mod-title">Buat Kamu Hari Ini</h3>
-    <div class="mod-result-box" id="dailyMsgBox"></div>
-</section>
-
-<div class="mood-section">
-    <div class="extra-label">SUASANA HATI HARI INI</div>
-    <h3 style="font-family:'Playfair Display',serif;font-size:20px;">Lagi ngerasa gimana sekarang?</h3>
-    <div class="mood-btns">
-        <button class="mood-btn" onclick="setMood('seneng', this)">😊 Seneng</button>
-        <button class="mood-btn" onclick="setMood('kangen', this)">🥺 Kangen</button>
-        <button class="mood-btn" onclick="setMood('capek', this)">😮‍💨 Capek</button>
-        <button class="mood-btn" onclick="setMood('lapar', this)">🍜 Lapar</button>
-    </div>
-    <div class="mood-reply" id="moodReply"></div>
-</div>
-
-<section class="mod-card mod-countdowns">
-    <div class="mod-label">HITUNG MUNDUR MOMEN SPESIAL</div>
-    <h3 class="mod-title">Hari Penting Kita</h3>
-    <div class="mod-grid-2" id="specialCountdowns"></div>
-</section>
-
-<div class="visit-counter">
-    Arsip ini sudah dibuka sebanyak <span id="visitCount">1</span> kali di perangkat ini.
-</div>
-
-<!-- ==================== TAB 2: CERITA ==================== -->
-<section id="story">
-    <div class="section-heading">
-        <div class="section-label">BAB 01</div>
-        <h2 class="section-title">Awal Cerita Kita</h2>
-        <p class="section-description">Dari sapaan singkat di tahun 2020, sempat menjauh, hingga dipertemukan kembali untuk memulai cerita kita.</p>
-    </div>
-    <div class="story-container">
-        <p>Semuanya berawal sederhana—sebatas ruang obrolan di WhatsApp sekitar tahun 2020 atau 2021, tanpa pernah sekalipun bertatap muka. Aku sempat menghilang, hingga akhirnya semesta seolah menyapa kembali lewat satu pesan singkat darimu di tahun 2026. Dari titik itulah kita berani memulai langkah baru hingga akhirnya resmi menjadi kita pada 13 November 2026.</p>
-        <p>Momen sederhana yang selalu membekas: saat aku menjemputmu dan kita menghabiskan waktu di Pondok Inspirasi hanya untuk bercerita. Dari yang niatnya sampai pukul 9 malam, kamu memilih menambah waktu hingga pukul 12 siang keesokan harinya—semata-mata karena obrolan kita masih belum habis.</p>
-        <p>Setiap detik yang dihabiskan hanya untuk mendengar ceritamu selalu terasa seperti pulang.</p>
-    </div>
-</section>
-
-<section id="about">
-    <div class="section-heading">
-        <div class="section-label">BAB 02</div>
-        <h2 class="section-title">Tentang Mella</h2>
-    </div>
-    <div class="about-container">
-        <img src="IMG-20261125-WA0002%20%281%29.jpg" alt="Mella Ayu Putri Rahmawati" class="mella-photo">
-        <div class="about-text">
-            <div class="section-label">MY FAVORITE HUMAN</div>
-            <h2 class="section-title">Mella Ayu<br>Putri Rahmawati.</h2>
-            <p>Mungkin kamu nggak pernah sadar seberapa istimewa dirimu. Aku suka caramu berdiri mandiri, tapi di saat yang sama bisa tiba-tiba manja dan selalu punya seribu cerita untuk dibagi.</p>
-            <p>Kebiasaan kecilmu dan celotehan randommu entah kenapa selalu berhasil bikin hariku terasa lebih baik. Jujur saja, aku nggak pernah ingin kamu menjadi orang lain.</p>
-        </div>
-    </div>
-</section>
-
-<section class="mod-card mod-firsts">
-    <div class="mod-label">SERBA PERTAMA</div>
-    <h3 class="mod-title">Serba Pertama Kita</h3>
-    <div class="mod-list">
-        <div class="mod-item"><strong>Pertama kali kenal di WhatsApp</strong><span>Tahun 2020 / 2021 — nggak nyangka akhirnya balik lagi di 2026 💜</span></div>
-        <div class="mod-item"><strong>Pertama kali ketemu di 2026</strong><span>Di Alwa (Alun-Alun Wates), ditemenin segelas Nescafe Es Cap.</span></div>
-        <div class="mod-item"><strong>Makanan pertama bareng</strong><span>Nasi Goreng (Nasgor)! Sederhana tapi paling berkesan.</span></div>
-    </div>
-</section>
-
-<section class="mod-card mod-places">
-    <div class="mod-label">JEJAK KITA</div>
-    <h3 class="mod-title">Jurnal Tempat Kencan</h3>
-    <div class="mod-list">
-        <div class="mod-item"><strong>Alun-Alun Wates (Alwa)</strong><span>Awal semua cerita kita di 2026 sambil minum Nescafe Es Cap.</span></div>
-        <div class="mod-item"><strong>Pondok Inspirasi</strong><span>Ngobrol santai dan nikmatin waktu bareng.</span></div>
-        <div class="mod-item"><strong>Taman Langit Dieng</strong><span>Udara dingin, pemandangan cantik, tapi tetap paling betah liat kamu.</span></div>
-        <div class="mod-item"><strong>Ibarbo Park</strong><span>Jalan-jalan seru dan foto-foto bareng.</span></div>
-        <div class="mod-item"><strong>Hutan Pinus Pengger</strong><span>Suasana syahdu di antara pepohonan pinus.</span></div>
-    </div>
-</section>
-
-<section class="reason-section">
-    <div class="reason-label">ALASAN KECIL</div>
-    <div class="reason-text" id="reasonText">Klik tombol di bawah buat lihat alasannya 💜</div>
-    <button class="reason-btn" onclick="nextReason()">Lihat Alasan Lain</button>
-</section>
-
-<!-- ==================== TAB 3: GALERI ==================== -->
-<section id="memories">
-    <div class="section-heading">
-        <div class="section-label">BAB 03</div>
-        <h2 class="section-title">Kenangan Kita</h2>
-        <p class="section-description">Momen-momen kecil yang tertangkap kamera. Setiap foto punya ceritanya sendiri untuk selalu diingat.</p>
-    </div>
-    <div id="autoMemoriesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;max-width:980px;margin:30px auto 0;"></div>
-    <div style="text-align:center;margin-top:28px;">
-        <button type="button" id="toggleMemoriesBtn" onclick="toggleAllMemories()" class="reason-btn">Lihat Semua 53 Foto ↓</button>
-    </div>
-    <div class="video-stage-wrapper">
-        <div class="video-stage-label">ARSIP VIDEO</div>
-        <h3 class="video-stage-title">Momen dalam Gerak</h3>
-        <div class="carousel-3d-scene">
-            <div class="carousel-3d-ring">
-                <div class="carousel-3d-item"><video src="vidio4.mp4" autoplay loop muted playsinline></video></div>
-                <div class="carousel-3d-item"><video src="vidio5.mp4" autoplay loop muted playsinline></video></div>
-                <div class="carousel-3d-item"><video src="vidio6.mp4" autoplay loop muted playsinline></video></div>
-                <div class="carousel-3d-item"><video src="vidio7.mp4" autoplay loop muted playsinline></video></div>
-                <div class="carousel-3d-item"><video src="vidio8.mp4" autoplay loop muted playsinline></video></div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ==================== TAB 4: KITA ==================== -->
-<section id="routine">
-    <div class="section-heading">
-        <div class="section-label">BAB 04</div>
-        <h2 class="section-title">Rutinitas Kecil Kita</h2>
-        <p class="section-description">Kebiasaan paling sederhana justru menjadi momen yang paling selalu ditunggu.</p>
-    </div>
-    <div class="routine-card">
-        <div class="channel-names">
-            <div class="channel"><a href="https://youtu.be/fchfaFO9Z4M?t=1030" target="_blank">DHOT DESIGN ↗</a></div>
-            <div class="channel"><a href="https://youtu.be/_koJRO-0zsM?t=418" target="_blank">TEKOTOK ↗</a></div>
-        </div>
-        <p>Makan berdua sambil ditemani tayangan YouTube kesukaan kita masing-masing. Bersamamu, hal sesederhana itu selalu terasa istimewa.</p>
-    </div>
-</section>
-
-<div class="wheel-section">
-    <div class="extra-label">MAU MAKAN APA?</div>
-    <div class="wheel-result" id="foodResult">Klik tombol buat ngacak menu!</div>
-    <button class="reason-btn" onclick="spinFood()">Acak Menu Hari Ini 🍜</button>
-</div>
-
-<section class="mod-card mod-minigame">
-    <div class="mod-label">PERMAINAN KECIL</div>
-    <h3 class="mod-title">Siapa yang Lebih...?</h3>
-    <div class="mod-result-box" id="gameQuestion">Klik tombol buat mulai!</div>
-    <div class="mod-sub" id="gameAnswer" style="margin-top:10px;color:var(--lavender);font-style:italic;"></div>
-    <button class="mod-btn" onclick="nextGameQ()">Pertanyaan Selanjutnya 🎲</button>
-</section>
-
-<section class="mod-card mod-playlist">
-    <div class="mod-label">LAGU KITA</div>
-    <h3 class="mod-title">Daftar Lagu Kita</h3>
-    <div class="mod-list" id="playlistItems">
-        <div class="mod-item"><strong>Banda Neira — Sampai Jadi Debu</strong><span>Lagu yang nemenin suasana website ini.</span></div>
-        <div class="mod-item"><strong>+ Segera Ditambahkan</strong><span>Nunggu request lagu favorit dari Mella nih 🎶</span></div>
-    </div>
-</section>
-
-<section id="wishlist">
-    <div class="section-heading">
-        <div class="section-label">BAB 05</div>
-        <h2 class="section-title">Tempat yang Pernah &amp; Ingin Dikunjungi</h2>
-    </div>
-    <div class="wishlist-card">
-        <div style="display:flex;flex-direction:column;gap:12px;text-align:left;max-width:480px;margin:0 auto;">
-            <div class="bucket-item"><span>✦ Taman Langit Dieng</span></div>
-            <div class="bucket-item"><span>✦ Photobooth Date</span></div>
-            <div class="bucket-item"><span>✦ Ibarbo Park</span></div>
-            <div class="bucket-item"><span>✦ Hutan Pinus Pengger</span></div>
-            <div class="bucket-item"><span>✦ Jalan-Jalan Jauh Berdua</span></div>
-        </div>
-    </div>
-</section>
-
-<section class="quiz-section">
-    <div class="quiz-label">KUIS KECIL</div>
-    <h3 class="quiz-question" id="quizQuestion">Kapan tanggal spesial kita dimulai?</h3>
-    <div class="quiz-options" id="quizOptions"></div>
-    <div class="quiz-feedback" id="quizFeedback"></div>
-</section>
-
-<section class="bucket-section">
-    <div class="bucket-label">RENCANA KITA</div>
-    <h3 class="bucket-title">Daftar Keinginan Bersama</h3>
-    <ul class="bucket-list" id="bucketList">
-        <li class="bucket-item"><input type="checkbox" data-id="b1"><span>Makan bareng sambil maraton DHOT DESIGN &amp; TEKOTOK</span></li>
-        <li class="bucket-item"><input type="checkbox" data-id="b2"><span>Maskeran bareng lagi &amp; bikin video kocak</span></li>
-        <li class="bucket-item"><input type="checkbox" data-id="b3"><span>Nyobain tempat makan atau kafe baru</span></li>
-        <li class="bucket-item"><input type="checkbox" data-id="b4"><span>Foto bareng lebih banyak biar arsip ini makin penuh</span></li>
-        <li class="bucket-item"><input type="checkbox" data-id="b5"><span>Rayain 1 tahun sejak 13 November 2026</span></li>
-    </ul>
-</section>
-
-<!-- ==================== TAB 5: KALENDER MOMEN ==================== -->
-<section id="calendar">
-    <div class="section-heading">
-        <div class="section-label">JURNAL TANGGAL</div>
-        <h2 class="section-title">Kalender Momen</h2>
-        <p class="section-description">Ketuk tanggal yang bertanda titik buat baca cerita harian dan foto kenangannya.</p>
-    </div>
-
-    <div class="calendar-shell">
-        <div class="cal-header">
-            <button type="button" class="cal-nav-btn" onclick="changeCalendarMonth(-1)">&lt;</button>
-            <h3 id="calMonthYear">Desember 2026</h3>
-            <button type="button" class="cal-nav-btn" onclick="changeCalendarMonth(1)">&gt;</button>
-        </div>
-        <div class="cal-grid" id="calGrid"></div>
-        <div class="cal-detail" id="calDetail">
-            <div class="cal-meta" id="calMeta">2026-12-21</div>
-            <div class="cal-title" id="calTitle">Memuat catatan...</div>
-            <div class="cal-story" id="calStory"></div>
-            <div class="cal-photos" id="calPhotos"></div>
-        </div>
-        <div class="cal-status" id="calStatus"></div>
-    </div>
-</section>
-
-<!-- ==================== TAB 6: PERMINTAAN RANDOM ==================== -->
-<section id="random">
-    <div class="section-heading">
-        <div class="section-label">EXTRA</div>
-        <h2 class="section-title">Permintaan Random</h2>
-        <p class="section-description">Sudut iseng buat Candi Agung Melda dan titip permintaan random ke Afda.</p>
-    </div>
-
-    <div class="mod-card">
-        <div class="mod-label">BANGUNAN SPESIAL</div>
-        <h3 class="mod-title">Candi Agung Melda</h3>
-        <p class="mod-sub" style="margin-bottom:14px;">Katanya minta candi? Nih udah dibuatin khusus buat kamu.</p>
-        <a href="./candi.html" class="mod-btn" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;">
-            🏛️ Liat Candi Agung Melda
-        </a>
-    </div>
-
-    <section class="mod-card mod-request">
-        <div class="mod-label">KIRIM PERMINTAAN</div>
-        <h3 class="mod-title">Mau Makan / Jalan Ke Mana?</h3>
-        <p class="mod-sub">Tulis keinginan random kamu minggu ini, langsung kekirim ke WhatsApp aku ya!</p>
-        <textarea class="mod-textarea" id="reqText" placeholder="Contoh: Pengen makan seblak / naspad / jalan ke mana..."></textarea>
-        <button class="mod-btn" onclick="sendWARequest()">Kirim ke WhatsApp Afda 💌</button>
-    </section>
-</section>
-
-<!-- ==================== TAB 7: SURAT ==================== -->
-<section id="letter">
-    <div class="section-heading">
-        <div class="section-label">BAB 06</div>
-        <h2 class="section-title">Surat Untuk Kamu</h2>
-    </div>
-    <div class="letter-card">
-        <h3>Untuk Mella,</h3>
-        <p>Terima kasih sudah hadir kembali di tahun 2026, memberi kesempatan untuk kita memulai semuanya dari awal, dan berjalan bersamaku sejak 13 November 2026.</p>
-        <p>Aku selalu menyukai hal-hal sederhana tentangmu—dari obrolan panjang tanpa habis hingga kebiasaan makan sambil menonton tayangan kesukaan kita masing-masing.</p>
-        <div class="signature">With Love,<br>Afda.</div>
-    </div>
-</section>
-
-<div class="letter-section">
-    <button class="envelope-btn" onclick="openLetter()">✉ Buka Surat Rahasia</button>
-</div>
-
-<section class="openwhen-section">
-    <div class="extra-label">BUKA SAAT...</div>
-    <h3 style="font-family:'Playfair Display',serif;font-size:20px;">Buka sesuai momennya ya</h3>
-    <div class="openwhen-grid">
-        <div class="ow-card" onclick="openOW('capek')"><span>😮‍💨</span>Buka pas lagi capek</div>
-        <div class="ow-card" onclick="openOW('kangen')"><span>🥺</span>Buka pas lagi kangen</div>
-        <div class="ow-card" onclick="openOW('bete')"><span>😤</span>Buka pas lagi bete/marah</div>
-        <div class="ow-card" onclick="openOW('tidur')"><span>🌙</span>Buka pas nggak bisa tidur</div>
-    </div>
-</section>
-
-<section class="mod-card mod-future">
-    <div class="mod-label">TERKUNCI WAKTU</div>
-    <h3 class="mod-title">Surat Masa Depan</h3>
-    <p class="mod-sub" id="futureStatus"></p>
-    <div class="secret-unlocked" id="futureContent">
-        <p>Kalau surat ini sudah kebuka, berarti kita sudah sampai di 13 November 2027! Makasih ya sudah selalu bertahan, nemenin, dan jadi rumah ternyaman selama ini. 💜</p>
-    </div>
-</section>
-
-<section class="mod-card mod-voice">
-    <div class="mod-label">PESAN SUARA</div>
-    <h3 class="mod-title">Voice Note Untuk Kamu</h3>
-    <p class="mod-sub">Tinggal unggah file <code>voicenote.mp3</code> ke GitHub nanti langsung bisa diputar di sini:</p>
-    <audio controls style="width:100%;margin-top:12px;">
-        <source src="voicenote.mp3" type="audio/mpeg">
-        Browser kamu belum mendukung pemutar audio.
-    </audio>
-</section>
-
-<section class="mod-card mod-riddle">
-    <div class="mod-label">GEMBOK RAHASIA</div>
-    <h3 class="mod-title">Cuma Kita yang Tahu</h3>
-    <p class="mod-sub"><strong>Pertanyaan:</strong> Di mana tempat pertama kita bertemu di 2026?</p>
-    <input type="text" class="mod-input" id="riddleInput" placeholder="Ketik jawabannya di sini...">
-    <button class="mod-btn" onclick="checkRiddle()">Buka Gembok 🔓</button>
-    <p class="mod-sub" id="riddleMsg" style="margin-top:8px;color:#ffb4c8;"></p>
-    <div class="secret-unlocked" id="riddleSecret">
-        <strong style="color:var(--lavender);">Yeay, bener! Gemboknya kebuka 💜</strong>
-        <p style="margin-top:8px;">Inget nggak hari itu di Alwa sambil minum Nescafe Es Cap? Dari momen sederhana itu, ternyata jadi awal cerita paling seru di hidupku. Makasih ya, Mella, sudah mau jalan bareng aku sampai sekarang.</p>
-    </div>
-</section>
-
-<section class="extra-section">
-    <div class="extra-label">CATATAN KECIL</div>
-    <div class="rotating-quote" id="rotatingQuote">"Sederhana, tapi selalu jadi hal yang paling ditunggu."</div>
-    <div class="typewriter-text"><span id="typewriterText"></span><span class="typewriter-cursor"></span></div>
-</section>
-
-<section class="extra-section">
-    <div class="extra-label">PELUK VIRTUAL</div>
-    <button class="hug-btn" onclick="sendVirtualHug()">Kirim Peluk Virtual</button>
-    <div class="hug-bar-wrap" id="hugBarWrap"><div class="hug-bar-fill" id="hugBarFill"></div></div>
-    <div class="hug-status" id="hugStatus"></div>
-</section>
-
-<div class="miss-you-wrap">
-    <button class="miss-you-btn" onclick="sendLove()">Pencet Kalau Kangen 💜</button>
-    <div class="miss-you-msg" id="missYouMsg"></div>
-</div>
-
-<!-- PAGER & FOOTER -->
-<div class="page-pager">
-    <button id="btnPrevPage" onclick="prevPage()">← Sebelumnya</button>
-    <button id="btnNextPage" onclick="nextPage()">Berikutnya →</button>
-</div>
-
-<footer>
-    <p>THE MELDA ARCHIVE</p>
-    <p>DIBUAT DENGAN CINTA · 131126</p>
-    <p>© MELLA &amp; AFDA</p>
-</footer>
-
-<!-- MODALS -->
-<div class="lightbox" id="lightbox" onclick="if(event.target===this)closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <img id="lightboxImage" src="" alt="Kenangan">
-</div>
-
-<div class="letter-modal" id="letterModal" onclick="if(event.target===this)closeLetter()">
-    <div class="letter-box" style="max-height:80vh; overflow-y:auto;">
-        <button class="letter-close" onclick="closeLetter()">&times;</button>
-        <h3>Untuk Mella,</h3>
-        <p>Mella, aku mau bilang sesuatu yang udah lama banget nyangkut di kepalaku.</p>
-        <p>Pertama, makasih banyak ya buat semuanya. Makasih udah mau sabar sama aku, udah sering banget ngurusin aku kalau aku main ke kost—mulai dari beliin rokok, kopi, makanan, sampai hal paling berat kayak bantu ngelunasin utangku yang 300 ribu kemarin. Jujur aku nggak pernah ngelupain kebaikan kamu itu, dan aku selalu ngerasa berutang budi banget sama kamu.</p>
-        <p>Kedua, aku minta maaf ya. Maaf kalau selama ini aku masih jauh dari harapan atau ekspektasi kamu, apalagi dibandingin sama orang-orang atau masa lalu kamu sebelumnya. Kadang aku suka ngerasa belum pantas aja buat kamu, ngerasa masih banyak kurangnya, sampai mikir apa aku emang sekurang itu ya di mata kamu? Tapi percayalah, sekecil apa pun yang aku lakuin, aku selalu usahain semampuku buat kamu.</p>
-        <p>Aku juga minta maaf kalau selama ini ada sikap atau kata-kataku yang nggak sengaja bikin kamu sakit hati. Pas kamu tanya <i>"kamu sayang aku nggak?"</i> dan kamu nggak percaya pas aku bilang iya, jujur aku bingung banget harus pakai cara apa lagi biar kamu yakin. Aku emang nggak jago ngerangkai kata-kata romantis atau nunjukinnya secara berlebihan, tapi di dalam hatiku beneran cuma ada kamu. Nggak pernah sedikit pun terlintas di pikiranku buat ninggalin kamu atau main di belakang kamu.</p>
-        <p>Makanya tiap kali kamu cemburu atau minta udahan, aku selalu kepikiran banget. Bukan karena aku nggak peduli, tapi justru karena aku takut kehilangan kamu dan bingung gimana caranya biar kamu bisa ngerasa tenang sama aku.</p>
-        <p>Sekali lagi, makasih banyak ya udah bertahan sejauh ini sama aku yang masih banyak kurangnya ini. Aku sayang banget sama kamu, Mella. 💜</p>
-        <p style="margin-top:18px;color:var(--lavender);font-style:italic;">— Afda.</p>
-    </div>
-</div>
-
-<div class="letter-modal" id="owModal" onclick="if(event.target===this)closeOW()">
-    <div class="letter-box">
-        <button class="letter-close" onclick="closeOW()">&times;</button>
-        <h3 id="owTitle">Untuk Mella,</h3>
-        <p id="owText"></p>
-        <p style="margin-top:16px;color:var(--lavender);font-style:italic;">— Afda</p>
-    </div>
-</div>
-
-<!-- BOTTOM NAV -->
-<nav class="bottom-nav" id="bottomNav">
-    <button onclick="showPage('home')" data-target="home" class="active"><span class="nav-icon">🏠</span><span>Beranda</span></button>
-    <button onclick="showPage('story')" data-target="story"><span class="nav-icon">📖</span><span>Cerita</span></button>
-    <button onclick="showPage('memories')" data-target="memories"><span class="nav-icon">📸</span><span>Galeri</span></button>
-    <button onclick="showPage('routine')" data-target="routine"><span class="nav-icon">✨</span><span>Kita</span></button>
-    <button onclick="showPage('calendar')" data-target="calendar"><span class="nav-icon">📅</span><span>Kalender</span></button>
-    <button onclick="showPage('random')" data-target="random"><span class="nav-icon">🎲</span><span>Random</span></button>
-    <button onclick="showPage('letter')" data-target="letter"><span class="nav-icon">💌</span><span>Surat</span></button>
-</nav>
-
-<script>
-/* MOBILE MENU */
-document.getElementById("menuToggle").addEventListener("click", () => {
-    document.getElementById("navLinks").classList.toggle("active");
-});
-
-/* SPA TAB SYSTEM */
-const PAGE_ORDER = ['home', 'story', 'memories', 'routine', 'calendar', 'random', 'letter'];
-const PAGE_GROUPS = {
-    home: ['#home', '.album-card', '.otd-banner', '.love-counter-box', '.capsule-section', '.mod-daily', '.mood-section', '.mod-countdowns', '.visit-counter'],
-    story: ['#story', '#about', '.mod-firsts', '.mod-places', '.reason-section'],
-    memories: ['#memories'],
-    routine: ['#routine', '.wheel-section', '.mod-minigame', '.mod-playlist', '#wishlist', '.quiz-section', '.bucket-section'],
-    calendar: ['#calendar'],
-    random: ['#random'],
-    letter: ['#letter', '.letter-section', '.openwhen-section', '.mod-future', '.mod-voice', '.mod-riddle', '.extra-section', '.miss-you-wrap']
-};
-let currentPageIndex = 0;
-
-function showPage(pageId) {
-    const idx = PAGE_ORDER.indexOf(pageId);
-    if (idx === -1) return;
-    currentPageIndex = idx;
-
-    Object.values(PAGE_GROUPS).flat().forEach(sel => {
-        document.querySelectorAll(sel).forEach(el => {
-            el.classList.remove('page-active');
-            el.classList.add('page-hidden');
-        });
-    });
-
-    PAGE_GROUPS[pageId].forEach(sel => {
-        document.querySelectorAll(sel).forEach(el => {
-            el.classList.remove('page-hidden');
-            el.classList.add('page-active');
-        });
-    });
-
-    document.querySelectorAll('#bottomNav button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.target === pageId);
-    });
-
-    document.getElementById('btnPrevPage').disabled = currentPageIndex === 0;
-    document.getElementById('btnNextPage').disabled = currentPageIndex === PAGE_ORDER.length - 1;
-    if (pageId === 'calendar') loadCalendarMoments();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function nextPage() { if (currentPageIndex < PAGE_ORDER.length - 1) showPage(PAGE_ORDER[currentPageIndex + 1]); }
-function prevPage() { if (currentPageIndex > 0) showPage(PAGE_ORDER[currentPageIndex - 1]); }
-
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-        const target = link.getAttribute('href').replace('#', '');
-        document.getElementById("navLinks").classList.remove("active");
-        if (PAGE_ORDER.includes(target)) { e.preventDefault(); showPage(target); }
-        else if (target === 'about') { e.preventDefault(); showPage('story'); }
-        else if (target === 'wishlist') { e.preventDefault(); showPage('routine'); }
-    });
-});
-showPage('home');
-
-/* KALENDER MOMEN (momen.json) */
-let calMoments = [];
-let calDate = new Date(2026, 11, 1);
-let calSelectedDate = "2026-12-21";
-let calLoaded = false;
-
-const CAL_MONTHS = [
-    "Januari","Februari","Maret","April","Mei","Juni",
-    "Juli","Agustus","September","Oktober","November","Desember"
-];
-const CAL_DAYS = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
-
-async function loadCalendarMoments() {
-    const statusEl = document.getElementById("calStatus");
-    if (!calLoaded) {
-        try {
-            const res = await fetch("momen.json?v=" + Date.now());
-            if (!res.ok) throw new Error("HTTP " + res.status);
-            calMoments = await res.json();
-            calLoaded = true;
-            if (statusEl) statusEl.textContent = `Terhubung ke momen.json (${calMoments.length} catatan)`;
-        } catch {
-            calMoments = [];
-            if (statusEl) statusEl.textContent = "momen.json belum terbaca — pastikan file ada di root repo & JSON-nya valid.";
-        }
-    }
-    renderCalendarGrid();
-    const initial = calMoments.find(m => m.tanggal === calSelectedDate) || calMoments[0] || null;
-    renderCalendarDetail(calSelectedDate, initial);
-}
-
-function changeCalendarMonth(delta) {
-    calDate.setMonth(calDate.getMonth() + delta);
-    renderCalendarGrid();
-}
-
-function renderCalendarGrid() {
-    const grid = document.getElementById("calGrid");
-    const label = document.getElementById("calMonthYear");
-    if (!grid || !label) return;
-
-    const year = calDate.getFullYear();
-    const month = calDate.getMonth();
-    label.textContent = `${CAL_MONTHS[month]} ${year}`;
-    grid.innerHTML = "";
-
-    CAL_DAYS.forEach(d => {
-        const el = document.createElement("div");
-        el.className = "cal-day-name";
-        el.textContent = d;
-        grid.appendChild(el);
-    });
-
-    const firstDay = new Date(year, month, 1).getDay();
-    const totalDays = new Date(year, month + 1, 0).getDate();
-
-    for (let i = 0; i < firstDay; i++) {
-        const empty = document.createElement("div");
-        empty.className = "cal-day empty";
-        grid.appendChild(empty);
-    }
-
-    for (let day = 1; day <= totalDays; day++) {
-        const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-        const momentItem = calMoments.find(m => m.tanggal === iso);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cal-day" + (momentItem ? " has-moment" : "") + (iso === calSelectedDate ? " selected" : "");
-        btn.textContent = day;
-        btn.onclick = () => {
-            calSelectedDate = iso;
-            renderCalendarGrid();
-            renderCalendarDetail(iso, momentItem);
-        };
-        grid.appendChild(btn);
-    }
-}
-
-function renderCalendarDetail(iso, item) {
-    const metaEl = document.getElementById("calMeta");
-    const titleEl = document.getElementById("calTitle");
-    const storyEl = document.getElementById("calStory");
-    const photosEl = document.getElementById("calPhotos");
-    if (!metaEl || !titleEl || !storyEl || !photosEl) return;
-
-    photosEl.innerHTML = "";
-
-    if (!item) {
-        metaEl.textContent = iso;
-        titleEl.textContent = "Belum ada catatan";
-        storyEl.textContent = "Tanggal ini belum terisi di momen.json.";
-        return;
-    }
-
-    metaEl.textContent = `${item.tanggal} • ${item.lokasi || "-"} • ${item.mood || "-"}`;
-    titleEl.textContent = item.judul || "Catatan Momen";
-    storyEl.textContent = item.cerita || "";
-
-    (item.foto || []).forEach(src => {
-        const img = document.createElement("img");
-        img.src = src;
-        img.alt = item.judul || "Foto momen";
-        img.loading = "lazy";
-        img.onclick = () => openLightbox(src);
-        photosEl.appendChild(img);
-    });
-}
-
-/* PIN */
-const SECRET_PIN = "131126";
-if (sessionStorage.getItem("melda_unlocked") === "true") {
-    document.getElementById("pinOverlay").classList.add("unlocked");
-}
-function checkPin() {
-    const input = document.getElementById("pinInput").value.trim();
-    if (input === SECRET_PIN) {
-        sessionStorage.setItem("melda_unlocked", "true");
-        document.getElementById("pinOverlay").classList.add("unlocked");
-    } else {
-        document.getElementById("pinError").textContent = "PIN belum tepat, coba ingat tanggal spesial kita ya ✨";
-    }
-}
-document.getElementById("pinInput").addEventListener("keypress", (e) => { if (e.key === "Enter") checkPin(); });
-
-/* MUSIC (PLAY/PAUSE + MUTE) */
-const bgMusic = document.getElementById("bgMusic");
-let isPlaying = false;
-function updateMusicLabel() {
-    const status = document.getElementById("musicStatus");
-    const icon = document.getElementById("musicIcon");
-    const muteBtn = document.getElementById("muteIcon");
-    icon.textContent = isPlaying ? "❚❚" : "▶";
-    muteBtn.textContent = bgMusic.muted ? "🔇" : "🔊";
-    if (!isPlaying) status.textContent = "Banda Neira · Dijeda";
-    else status.textContent = bgMusic.muted ? "Banda Neira · Dimute" : "Banda Neira · Diputar";
-}
-function toggleMusic() {
-    if (isPlaying) {
-        bgMusic.pause();
-        isPlaying = false;
-        updateMusicLabel();
-    } else {
-        bgMusic.play().then(() => {
-            isPlaying = true;
-            updateMusicLabel();
-        }).catch(() => {});
-    }
-}
-function toggleMute() {
-    bgMusic.muted = !bgMusic.muted;
-    updateMusicLabel();
-}
-
-/* LOVE COUNTER & COUNTDOWN */
-const startDate = new Date("2026-11-13T00:00:00").getTime();
-const targetDate = new Date("November 13, 2027 00:00:00").getTime();
-function updateTimers() {
-    const now = Date.now();
-    const diff = Math.max(0, now - startDate);
-    document.getElementById("cDays").textContent = Math.floor(diff / 86400000);
-    document.getElementById("cHours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
-    document.getElementById("cMinutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
-    document.getElementById("cSeconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
-
-    const cd = targetDate - now;
-    if (cd > 0) {
-        document.getElementById("cdDays").textContent = String(Math.floor(cd / 86400000)).padStart(2, '0');
-        document.getElementById("cdHours").textContent = String(Math.floor((cd % 86400000) / 3600000)).padStart(2, '0');
-        document.getElementById("cdMinutes").textContent = String(Math.floor((cd % 3600000) / 60000)).padStart(2, '0');
-        document.getElementById("cdSeconds").textContent = String(Math.floor((cd % 60000) / 1000)).padStart(2, '0');
-    }
-}
-setInterval(updateTimers, 1000);
-updateTimers();
-
-/* ON THIS DAY BANNER */
-(function checkOTD() {
-    const now = new Date();
-    const d = now.getDate(), m = now.getMonth() + 1;
-    const banner = document.getElementById('otdBanner');
-    if (!banner) return;
-    let msg = "";
-    if (d === 16 && m === 1) msg = "🎉 Selamat Ulang Tahun, Mella! Semoga semua harapanmu terwujud tahun ini 💜";
-    else if (d === 6 && m === 11) msg = "🎂 Hari ini ulang tahun Afda! Jangan lupa ucapin ya wkwk";
-    else if (d === 13 && m === 11) msg = "💍 Selamat Hari Jadi, Mella! Terima kasih sudah bertahan bersama.";
-    else if (d === 13) msg = "✨ Hari ini tanggal 13! Selamat tanggal jadian bulan ini ya, Mella 💜";
-    if (msg) { banner.textContent = msg; banner.style.display = "block"; }
-})();
-
-/* PESAN HARIAN */
-const dailyMessages = [
-    "Jangan lupa minum air putih hari ini ya, Mella 💜",
-    "Kalau hari ini terasa berat, tarik napas dulu. Kamu hebat banget!",
-    "Inget, masih ada nasgor, seblak, sama naspad yang nunggu kita makan bareng 😂",
-    "Terima kasih sudah jadi alasan aku senyum hari ini.",
-    "Jangan begadang ya, besok masih banyak hal seru yang menunggu.",
-    "Kalau lagi kangen, langsung chat atau pencet tombol kangen di tab Surat ya!",
-    "Semangat terus! Aku selalu dukung kamu dari sini."
-];
-(function showDaily() {
-    const box = document.getElementById('dailyMsgBox');
-    if (!box) return;
-    const idx = Math.floor(Date.now() / 86400000) % dailyMessages.length;
-    box.textContent = dailyMessages[idx];
-})();
-
-/* COUNTDOWN MOMEN SPESIAL */
-(function buildCountdowns() {
-    const wrap = document.getElementById('specialCountdowns');
-    if (!wrap) return;
-    const events = [
-        { name: "Ultah Mella (16 Jan)", m: 1, d: 16 },
-        { name: "Ultah Afda (6 Nov)", m: 11, d: 6 },
-        { name: "Hari Jadi (13 Nov)", m: 11, d: 13 }
-    ];
-    const now = new Date();
-    now.setHours(0,0,0,0);
-    wrap.innerHTML = events.map(ev => {
-        let target = new Date(now.getFullYear(), ev.m - 1, ev.d);
-        if (target < now) target.setFullYear(now.getFullYear() + 1);
-        const diff = Math.ceil((target - now) / 86400000);
-        const txt = diff === 0 ? "Hari ini! 🎉" : diff + " hari lagi";
-        return `<div class="mod-pill-box"><div class="mp-num">${diff === 0 ? '🎉' : diff}</div><div class="mp-lbl">${ev.name}<br>${txt}</div></div>`;
-    }).join('');
-})();
-
-/* MOOD TRACKER */
-const moodReplies = {
-    seneng: "Ikut seneng banget! Pertahanin terus senyumnya ya 💜",
-    kangen: "Sama, aku juga kangen! Cek tab Surat terus pencet tombol kangen ya 🥺",
-    capek: "Istirahat dulu, minum air putih. Kamu sudah hebat banget hari ini ✨",
-    lapar: "Langsung pindah ke tab Kita buat acak menu makan! 🍜"
-};
-function setMood(mood, btn) {
-    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.getElementById('moodReply').textContent = moodReplies[mood];
-}
-
-/* SPIN WHEEL MAKANAN */
-const foodList = ["Mie Ayam / Bakso", "Nasi Goreng", "Seblak", "Ayam Geprek", "Sate", "Dimsum", "Soto", "Nasi Padang (Naspad)", "Warmindo / Burjo", "Bakmi Jawa", "Pecel Lele", "Gacoan / Mie Pedas", "Terserah Kamu (tapi beneran) 😂"];
-function spinFood() {
-    const el = document.getElementById("foodResult");
-    let count = 0;
-    const timer = setInterval(() => {
-        el.textContent = foodList[Math.floor(Math.random() * foodList.length)];
-        count++;
-        if (count > 12) clearInterval(timer);
-    }, 90);
-}
-
-/* MINI GAME: SIAPA YANG LEBIH...? */
-const gameList = [
-    { q: "Siapa yang paling sering bingung mau makan apa?", a: "Jelas kita berdua, ujung-ujungnya balik ke nasgor, seblak, atau naspad 😂" },
-    { q: "Siapa yang paling sering bilang 'terserah'?", a: "Hmm... kayaknya nggak perlu dijawab, sudah tahu sendiri kan? 😝" },
-    { q: "Siapa yang paling gampang kangen?", a: "Aku sih, soalnya setiap buka HP yang kepikiran kamu duluan." },
-    { q: "Siapa yang paling susah tidur kalau malam?", a: "Hayoo ngaku yang suka scroll sampai larut malam!" }
-];
-let gameIdx = 0;
-function nextGameQ() {
-    const item = gameList[gameIdx % gameList.length];
-    document.getElementById('gameQuestion').textContent = item.q;
-    document.getElementById('gameAnswer').textContent = item.a;
-    gameIdx++;
-}
-
-/* KIRIM REQUEST KE WHATSAPP */
-function sendWARequest() {
-    const text = document.getElementById('reqText').value.trim();
-    if (!text) { alert("Tulis dulu mau request apa ya! 😊"); return; }
-    const msg = encodeURIComponent("Halo Afda! Aku mau request dari The MELDA Archive: " + text);
-    window.open("https://wa.me/6283105157273?text=" + msg, "_blank");
-}
-
-/* AMPLOP BUKA SAAT... */
-const owMessages = {
-    capek: {
-        title: "Kalau kamu lagi capek...",
-        text: "Tarik napas pelan-pelan ya. Nggak semua hal harus selesai hari ini. Kalau mau cerita atau cuma butuh ditemenin diem, chat aku aja."
-    },
-    kangen: {
-        title: "Kalau kamu lagi kangen...",
-        text: "Buka lagi foto-foto kita di tab Galeri ya. Sabar sebentar, nanti kita ketemu, makan bareng, dan ngobrol panjang lagi kayak biasa."
-    },
-    bete: {
-        title: "Kalau kamu lagi bete atau marah...",
-        text: "Maafin aku ya kalau ada kata atau sikapku yang bikin kamu nggak nyaman. Kita ngobrol pelan-pelan ya, aku nggak mau kita diem-dieman lama."
-    },
-    tidur: {
-        title: "Kalau kamu nggak bisa tidur...",
-        text: "Letakin HP sebentar habis baca ini ya. Putar lagu Banda Neira di album musik, tarik napas dalam-dalam. Selamat istirahat, Mella."
-    }
-};
-function openOW(key) {
-    document.getElementById('owTitle').textContent = owMessages[key].title;
-    document.getElementById('owText').textContent = owMessages[key].text;
-    document.getElementById('owModal').classList.add('active');
-}
-function closeOW() { document.getElementById('owModal').classList.remove('active'); }
-
-/* SURAT MASA DEPAN (TERKUNCI SAMPAI 13 NOV 2027) */
-(function checkFutureLetter() {
-    const unlockDate = new Date(2027, 10, 13);
-    const now = new Date();
-    const status = document.getElementById('futureStatus');
-    const content = document.getElementById('futureContent');
-    if (!status || !content) return;
-    if (now >= unlockDate) {
-        status.textContent = "Surat masa depan sudah terbuka! 💜";
-        content.style.display = "block";
-    } else {
-        const days = Math.ceil((unlockDate - now) / 86400000);
-        status.textContent = "🔒 Terkunci! Surat ini baru bisa dibuka pada 13 November 2027 (" + days + " hari lagi).";
-    }
-})();
-
-/* TEKA-TEKI GEMBOK RAHASIA */
-function checkRiddle() {
-    const ans = document.getElementById('riddleInput').value.trim().toLowerCase().replace(/\s+/g, ' ');
-    const msg = document.getElementById('riddleMsg');
-    const secret = document.getElementById('riddleSecret');
-    if (ans.includes('alwa') || ans.includes('alun alun wates') || ans.includes('alun-alun wates')) {
-        msg.textContent = "";
-        secret.style.display = "block";
-    } else {
-        msg.textContent = "Masa lupa sih? Petunjuk: tempat pertama kita minum Nescafe Es Cap di 2026 😆";
-        secret.style.display = "none";
-    }
-}
-
-/* MEMORIES */
-const TOTAL_PHOTOS = 53;
-let showAllPhotos = false;
-function renderMemories() {
-    const grid = document.getElementById("autoMemoriesGrid");
-    const limit = showAllPhotos ? TOTAL_PHOTOS : 6;
-    let html = "";
-    for (let i = 1; i <= limit; i++) {
-        html += `<div class="memory-card" onclick="openLightbox('foto${i}.jpg')" style="position:relative;aspect-ratio:4/5;">
-            <img src="foto${i}.jpg" alt="Kenangan #${i}" loading="lazy">
-            <div style="position:absolute;bottom:0;left:0;right:0;padding:10px 12px;background:linear-gradient(to top,rgba(9,11,24,.85),transparent);font-size:11px;letter-spacing:1.5px;">KENANGAN #${String(i).padStart(2,"0")}</div>
-        </div>`;
-    }
-    grid.innerHTML = html;
-}
-function toggleAllMemories() {
-    showAllPhotos = !showAllPhotos;
-    renderMemories();
-    document.getElementById("toggleMemoriesBtn").textContent = showAllPhotos ? "Sembunyikan Sebagian ↑" : "Lihat Semua 53 Foto ↓";
-}
-renderMemories();
-
-/* LIGHTBOX & LETTER */
-function openLightbox(src) { document.getElementById("lightboxImage").src = src; document.getElementById("lightbox").classList.add("active"); }
-function closeLightbox() { document.getElementById("lightbox").classList.remove("active"); }
-function openLetter() { document.getElementById('letterModal').classList.add('active'); }
-function closeLetter() { document.getElementById('letterModal').classList.remove('active'); }
-
-/* QUIZ */
-const quizData = [
-    { q: "Kapan tanggal spesial kita dimulai?", options: ["13 November 2026", "14 Februari 2026", "1 Januari 2026"], answer: 0, ok: "Bener banget! 💜", no: "Wah salah nih!" },
-    { q: "Tontonan favorit pas makan bareng?", options: ["DHOT DESIGN & TEKOTOK", "Berita Malam", "Iklan TV"], answer: 0, ok: "Fix paket lengkap! 😄", no: "Kurang tepat!" },
-    { q: "Berapa jumlah foto kenangan di galeri?", options: ["53 Foto", "25 Foto", "100 Foto"], answer: 0, ok: "Teliti banget! ✨", no: "Coba cek lagi!" },
-    { q: "Siapa penyanyi lagu latar website ini?", options: ["Banda Neira", "Dewa 19", "Slank"], answer: 0, ok: "Telinga kamu jeli banget! 🎶", no: "Bukan itu!" },
-    { q: "Website kecil ini dibuat khusus untuk siapa?", options: ["Mella Ayu Putri Rahmawati", "Orang random", "Temen sekelas"], answer: 0, ok: "100%! Cuma buat kamu ✨", no: "Masa buat orang lain!" }
-];
-let currentQuiz = 0;
-function loadQuiz() {
-    const q = quizData[currentQuiz];
-    document.getElementById("quizQuestion").textContent = q.q;
-    const opts = document.getElementById("quizOptions");
-    const fb = document.getElementById("quizFeedback");
-    opts.innerHTML = ""; fb.textContent = "";
-    q.options.forEach((text, idx) => {
-        const btn = document.createElement("button");
-        btn.className = "quiz-btn"; btn.textContent = text;
-        btn.onclick = () => {
-            if (idx === q.answer) {
-                fb.textContent = q.ok;
-                setTimeout(() => {
-                    currentQuiz++;
-                    if (currentQuiz < quizData.length) loadQuiz();
-                    else { document.getElementById("quizQuestion").textContent = "Skor: 100/100! ✨"; opts.innerHTML = ""; fb.textContent = "Makasih udah main, Mella 💜"; }
-                }, 1100);
-            } else fb.textContent = q.no;
-        };
-        opts.appendChild(btn);
-    });
-}
-loadQuiz();
-
-/* BUCKET LIST */
-document.querySelectorAll('#bucketList input[type="checkbox"]').forEach(cb => {
-    const key = 'melda_bucket_' + cb.dataset.id;
-    if (localStorage.getItem(key) === 'true') { cb.checked = true; cb.closest('.bucket-item').classList.add('done'); }
-    cb.addEventListener('change', () => { localStorage.setItem(key, cb.checked); cb.closest('.bucket-item').classList.toggle('done', cb.checked); });
-});
-
-/* REASONS, QUOTES, TYPEWRITER, HUG, MISS YOU */
-const reasonsList = ["Cara kamu ketawa pas nonton DHOT DESIGN & TEKOTOK.", "Kamu bikin hal sederhana jadi terasa spesial.", "Obrolan random kita yang nggak ada habisnya.", "Momen konyol pas maskeran bareng.", "Karena kamu ya kamu, Mella."];
-let reasonIdx = 0;
-function nextReason() {
-    const el = document.getElementById('reasonText'); el.style.opacity = 0;
-    setTimeout(() => { el.textContent = reasonsList[reasonIdx]; el.style.opacity = 1; reasonIdx = (reasonIdx + 1) % reasonsList.length; }, 200);
-}
-
-const quotes = ['"Sederhana, tapi selalu jadi hal yang paling ditunggu."', '"Makan bareng + DHOT DESIGN & TEKOTOK = paket lengkap."', '"Sejak 13 November 2026, hari biasa jadi nggak biasa."'];
-let qIdx = 0;
-setInterval(() => {
-    const qEl = document.getElementById('rotatingQuote'); qEl.style.opacity = 0;
-    setTimeout(() => { qIdx = (qIdx + 1) % quotes.length; qEl.textContent = quotes[qIdx]; qEl.style.opacity = 1; }, 400);
-}, 4000);
-
-const twPhrase = "Terima kasih sudah mampir lagi ke arsip kecil ini, Mella.";
-let twIdx = 0;
-function runTypewriter() {
-    if (twIdx < twPhrase.length) {
-        document.getElementById('typewriterText').textContent += twPhrase.charAt(twIdx++);
-        setTimeout(runTypewriter, 55);
-    }
-}
-runTypewriter();
-
-let hugRunning = false;
-function sendVirtualHug() {
-    if (hugRunning) return; hugRunning = true;
-    const wrap = document.getElementById('hugBarWrap'), fill = document.getElementById('hugBarFill'), status = document.getElementById('hugStatus');
-    wrap.style.display = 'block'; fill.style.width = '0%'; let pct = 0;
-    const timer = setInterval(() => {
-        pct = Math.min(100, pct + 5); fill.style.width = pct + '%';
-        if (pct < 100) status.textContent = 'Mengirim peluk... ' + pct + '%';
-        else { clearInterval(timer); status.textContent = 'Peluk virtual terkirim! Jangan lupa senyum ya.'; hugRunning = false; }
-    }, 80);
-}
-
-const loveNotes = ["Wopyuu banyakkk! 💜", "Sama, aku juga kangen! 🥰", "Cepetan ketemu & makan bareng lagi yuk! 🍜"];
-function sendLove() {
-    document.getElementById('missYouMsg').textContent = loveNotes[Math.floor(Math.random() * loveNotes.length)];
-    const items = ['💜', '✨', '🤍', '⭐', 'Wopyuu!'];
-    for (let i = 0; i < 24; i++) {
-        const p = document.createElement('span'); p.className = 'rain-particle';
-        const pick = items[Math.floor(Math.random() * items.length)];
-        p.textContent = pick; p.style.left = Math.random() * 95 + 'vw';
-        p.style.fontSize = pick === 'Wopyuu!' ? '15px' : '22px';
-        p.style.animationDuration = (2 + Math.random() * 2) + 's';
-        document.body.appendChild(p); setTimeout(() => p.remove(), 4200);
-    }
-}
-
-/* VISIT COUNTER & SCROLL PROGRESS */
-let visits = parseInt(localStorage.getItem('melda_archive_visits') || '0', 10) + 1;
-localStorage.setItem('melda_archive_visits', visits);
-document.getElementById('visitCount').textContent = visits;
-window.addEventListener('scroll', () => {
-    const h = document.documentElement.scrollHeight - window.innerHeight;
-    document.getElementById('scrollProgress').style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
-});
-
-/* TWINKLE STARS */
-const starsLayer = document.getElementById('starsLayer');
-for (let i = 0; i < 80; i++) {
-    const s = document.createElement('span'); s.className = 'twinkle-star';
-    const size = Math.random() * 2.5 + 1;
-    s.style.width = s.style.height = size + 'px';
-    s.style.left = Math.random() * 100 + 'vw'; s.style.top = Math.random() * 100 + 'vh';
-    s.style.animationDuration = (1.2 + Math.random() * 2.8) + 's';
-    starsLayer.appendChild(s);
-}
-</script>
-</body>
-</html>
+.mod-list { display: flex; flex-
