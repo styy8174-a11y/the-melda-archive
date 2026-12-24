@@ -390,6 +390,8 @@ section { padding: 110px 8% 40px; position: relative; z-index: 2; }
 .cal-story { font-size: 13.5px; line-height: 1.85; color: var(--muted); white-space: pre-line; }
 .cal-photos { display: flex; gap: 10px; overflow-x: auto; margin-top: 14px; padding-bottom: 6px; }
 .cal-photos img { height: 150px; border-radius: 12px; object-fit: cover; cursor: zoom-in; border: 1px solid rgba(255,255,255,.15); flex: 0 0 auto; }
+.cal-videos { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.cal-videos video { width: 100%; border-radius: 12px; background: #000; border: 1px solid rgba(255,255,255,.15); }
 .cal-status { font-size: 12px; color: var(--muted); margin-top: 12px; text-align: center; }
 
 /* ON THIS DAY BANNER */
@@ -707,10 +709,14 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
         <div class="section-label">BAB 03</div>
         <h2 class="section-title">Tentang Afda</h2>
     </div>
-    <div class="story-container">
-        <h3 style="font-family:'Playfair Display',serif;font-size:26px;font-weight:400;color:var(--lavender);margin-bottom:14px;">Afda Setyautama.</h3>
-        <p>Anak Teknik Industri di Universitas Teknologi Yogyakarta yang sehari-harinya suka ngulik hal-hal kecil, bikin proyek web, dan nemenin kamu makan atau jalan-jalan santai.</p>
-        <p>Mungkin nggak selalu paling jago merangkai kata romantis, tapi selalu berusaha ada, dengerin semua cerita randommu, dan bikin tempat kecil kayak arsip ini biar kenangan kita nggak hilang ditelan waktu.</p>
+    <div class="about-container">
+        <img src="profilafda.jpeg" alt="Afda Setyautama" class="mella-photo">
+        <div class="about-text">
+            <div class="section-label">ABOUT ME</div>
+            <h2 class="section-title">Afda Setyautama.</h2>
+            <p>Anak Teknik Industri di Universitas Teknologi Yogyakarta yang sehari-harinya suka ngulik hal-hal kecil, bikin proyek web, dan nemenin kamu makan atau jalan-jalan santai.</p>
+            <p>Mungkin nggak selalu paling jago merangkai kata romantis, tapi selalu berusaha ada, dengerin semua cerita randommu, dan bikin tempat kecil kayak arsip ini biar kenangan kita nggak hilang ditelan waktu.</p>
+        </div>
     </div>
 </section>
 
@@ -844,6 +850,7 @@ footer p { color: var(--muted); font-size: 10px; letter-spacing: 3px; line-heigh
             <div class="cal-title" id="calTitle">Memuat catatan...</div>
             <div class="cal-story" id="calStory"></div>
             <div class="cal-photos" id="calPhotos"></div>
+            <div class="cal-videos" id="calVideos"></div>
         </div>
         <div class="cal-status" id="calStatus"></div>
     </div>
@@ -1209,9 +1216,11 @@ function renderCalendarDetail(iso, item) {
     const titleEl = document.getElementById("calTitle");
     const storyEl = document.getElementById("calStory");
     const photosEl = document.getElementById("calPhotos");
+    const videosEl = document.getElementById("calVideos");
     if (!metaEl || !titleEl || !storyEl || !photosEl) return;
 
     photosEl.innerHTML = "";
+    if (videosEl) videosEl.innerHTML = "";
 
     if (!item) {
         metaEl.textContent = iso;
@@ -1232,6 +1241,17 @@ function renderCalendarDetail(iso, item) {
         img.onclick = () => openLightbox(encodeURI(src));
         photosEl.appendChild(img);
     });
+
+    if (videosEl && Array.isArray(item.video)) {
+        item.video.forEach(src => {
+            const video = document.createElement("video");
+            video.src = encodeURI(src);
+            video.controls = true;
+            video.playsInline = true;
+            video.preload = "metadata";
+            videosEl.appendChild(video);
+        });
+    }
 }
 
 /* PIN */
